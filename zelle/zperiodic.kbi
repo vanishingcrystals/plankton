@@ -1,0 +1,63 @@
+' zperiodic.kbi - CPeriodic, a timer that calls back every so often
+'
+' Part of Zelle.  The object to call implements MTickObserver; Tick is
+' called from RunL, so it runs inside the scheduler like any other event.
+'
+'     TYPE CClock EXTENDS CBase IMPLEMENTS MTickObserver
+'         SUB Tick(aCount AS INTEGER)
+'             PRINT TIME$()
+'             aCount = 10 -> SCHEDULER STOP
+'         END SUB
+'     END TYPE
+'
+'     DIM clock AS CClock = NEWL CClock()
+'     DIM ticker AS CPeriodic = NEWL CPeriodic(clock)
+'     ticker.Start(1000)
+'     SCHEDULER START
+
+TYPE MTickObserver
+    DECLARE SUB Tick(aCount AS INTEGER)
+END TYPE
+
+TYPE CPeriodic EXTENDS CActive
+    iObserver AS MTickObserver
+    iInterval AS INTEGER
+    iCount AS INTEGER
+
+    SUB ConstructL(aObserver AS MTickObserver)
+        iObserver = aObserver
+    END SUB
+
+    ' aInterval in milliseconds; restarts the count
+    SUB Start(aInterval AS INTEGER)
+        aInterval < 1 -> PANIC "ZELLE-TIMER", 1
+        Cancel()
+        iInterval = aInterval
+        iCount = 0
+        After(iInterval)
+        SetActive()
+    END SUB
+
+    SUB Stop()
+        Cancel()
+    END SUB
+
+    FUNCTION Count() AS INTEGER
+        RETURN iCount
+    END FUNCTION
+
+    SUB RunL()
+        iCount += 1
+        ' ask for the next tick first, so Tick may call Stop
+        After(iInterval)
+        SetActive()
+        iObserver.Tick(iCount)
+    END SUB
+
+    SUB DoCancel()
+    END SUB
+
+    DESTRUCTOR
+        Cancel()
+    END DESTRUCTOR
+END TYPE

@@ -1,0 +1,194 @@
+@topic ZELLE
+@title Zelle class library
+@keys ZELLE
+# Zelle
+
+Zelle is a small library of kalkülBASIC source files that comes with
+Plankton, in the zelle folder.  Plankton passes that folder to kbc with -i,
+so a program can include any part of it by name:
+
+	#INCLUDE "zelle.kbi"           ' everything
+	#INCLUDE "zstrlist.kbi"        ' or one part
+
+  {zstrlist.kbi|ZELLE-STRLIST}   CStrList, a growable list of strings
+  {zfile.kbi|ZELLE-FILE}      RTextFile, reading and writing lines
+  {ztime.kbi|ZELLE-TIME}      TStopwatch and FormatMs
+  {zperiodic.kbi|ZELLE-PERIODIC}  CPeriodic, a repeating timer
+  {zui.kbi|ZELLE-UI}        menus, notes, queries and soft keys
+
+The files are ordinary kalkülBASIC.  Open them in Plankton to see how they
+work, or copy one into a project and change it.
+
+Panics raised by Zelle have the categories ZELLE-LIST, ZELLE-FILE and
+ZELLE-TIMER.
+
+@topic ZELLE-STRLIST
+@title CStrList
+@keys CSTRLIST|ZSTRLIST
+# CStrList (zstrlist.kbi)
+
+A list of strings that grows as needed.  Entries are numbered from 0.
+
+	DIM names AS CStrList = NEWL CStrList()
+	names.SplitL("Konrad,Ada,Grace", ",")
+	names.Sort()
+	PRINT names.Join(" ")            ' Ada Grace Konrad
+	DELETE names
+
+  Count()                    number of entries
+  At(i)                      entry i
+  Put(i, text)               replace entry i
+  AppendL(text)              add at the end
+  InsertL(i, text)           insert before entry i (i = Count() appends)
+  Delete(i)                  remove entry i
+  Reset()                    remove everything
+  Find(text)                 index of the first equal entry, or
+                             KErrNotFound
+  Sort()                     sort in place (stable)
+  Join(sep)                  all entries as one string
+  SplitL(text, sep)          append the pieces of text between seps
+
+An index outside the list panics with ZELLE-LIST 1 (ZELLE-LIST 2 for
+InsertL).  SplitL leaves with KErrArgument if sep is empty.
+
+The list is stored in segments of KStrSegSize (16) strings, because fields
+cannot be resized with REDIM.  At, Put and AppendL walk the segments, so
+very long lists are slower to index than an array would be.
+
+@topic ZELLE-FILE
+@title RTextFile
+@keys RTEXTFILE|ZFILE|TFILEMODE
+# RTextFile (zfile.kbi)
+
+A text file read or written a line at a time.  RTextFile picks a free file
+number itself.
+
+	SUB ShowL(aPath AS STRING)
+	    DIM f AS RTextFile
+	    f.OpenL(aPath, EFileRead)
+	    PUSHL f
+	    DIM line$
+	    WHILE f.ReadLineL(line$)
+	        PRINT f.Lines(); ": "; line$
+	    WEND
+	    POPANDDESTROY
+	END SUB
+
+  OpenL(path, mode)          EFileRead, EFileWrite or EFileAppend
+  ReadLineL(BYREF line)      FALSE at the end of the file
+  WriteLineL(line)
+  Lines()                    lines read or written so far
+  IsOpen()
+  Close()
+
+OpenL leaves as OPEN TO READ, OPEN TO WRITE and OPEN TO APPEND do: with
+KErrNotFound if the file isn't there, KErrAlreadyExists if EFileWrite would
+overwrite a file, and KErrInUse if all 64 file numbers are taken.  Using a
+file that isn't open panics with ZELLE-FILE 2; opening one twice with
+ZELLE-FILE 1.
+
+Push the file with PUSHL so that it is closed if anything leaves.
+
+@topic ZELLE-TIME
+@title TStopwatch and FormatMs
+@keys TSTOPWATCH|FORMATMS|ZTIME
+# TStopwatch and FormatMs (ztime.kbi)
+
+	DIM w AS TStopwatch
+	w.Start()
+	Work()
+	w.Halt()
+	PRINT "took "; FormatMs(w.ElapsedMs())
+
+  Start()          start (or restart) timing
+  Halt()           stop; ElapsedMs keeps its value
+  ElapsedMs()      milliseconds since Start, up to Halt if halted
+
+FormatMs(ms) writes a time the way people read it:
+
+	850       850 ms
+	12400     12.4 s
+	754000    12 min 34 s
+
+TStopwatch uses TIMER(), so it measures in whole milliseconds.
+
+@topic ZELLE-PERIODIC
+@title CPeriodic
+@keys CPERIODIC|MTICKOBSERVER|ZPERIODIC
+# CPeriodic (zperiodic.kbi)
+
+An active object that calls an observer at a fixed interval.  The observer
+is any C type that implements MTickObserver:
+
+	TYPE CClock EXTENDS CBase IMPLEMENTS MTickObserver
+	    SUB Tick(aCount AS INTEGER)
+	        PRINT TIME$()
+	        aCount = 10 -> SCHEDULER STOP
+	    END SUB
+	END TYPE
+
+	DIM clock AS CClock = NEWL CClock()
+	DIM ticker AS CPeriodic = NEWL CPeriodic(clock)
+	ticker.Start(1000)
+	SCHEDULER START
+	DELETE ticker
+	DELETE clock
+
+  NEWL CPeriodic(observer)
+  Start(ms)        tick every ms milliseconds, counting from 1
+  Stop()
+  Count()          ticks so far
+
+The next tick is requested before Tick is called, so Tick may call Stop or
+Start.  If Tick leaves, the scheduler's usual rules apply: there is no
+RunError, so the program panics.  Delete the CPeriodic before the observer.
+
+@topic ZELLE-UI
+@title Menus, notes and soft keys
+@keys ZUI|CMENU|READKEY|NOTE|QUERY|DRAWSOFTKEYS|DRAWTITLE|TKEY
+# Menus, notes and soft keys (zui.kbi)
+
+A simple screen layout for console programs: a title on the top row, soft
+keys on the bottom row and the view in between.  zui.kbi needs
+zstrlist.kbi.  Use SYNC ON first; the routines draw with TEXT and show the
+result with SYNC.
+
+	SYNC ON
+	DIM menu AS CMenu = NEWL CMenu("Notes")
+	menu.AddL("New note")
+	menu.AddL("List notes")
+	menu.AddL("Quit")
+	DO
+	    SELECT CASE menu.RunL()
+	    CASE 0
+	        DIM t$ = Query("New note", "Text:")
+	        IF LEN(t$) THEN Note("Saved")
+	    CASE 1
+	        Note("No notes yet")
+	    CASE ELSE
+	        EXIT DO
+	    END SELECT
+	LOOP
+	DELETE menu
+	SYNC OFF
+
+CMenu
+  NEWL CMenu(title)
+  AddL(text)
+  Count()
+  RunL()           shows the menu; returns the index chosen, or -1
+                   for Back.  Up and Down move, Enter selects, Esc
+                   goes back.  Leaves with KErrNotFound if the menu
+                   is empty.
+
+Routines
+  ReadKey()                  waits for a key; arrows come back as
+                             EKeyUp, EKeyDown, EKeyLeft and EKeyRight,
+                             Enter as EKeyEnter, Esc as EKeyEscape
+  DrawTitle(text)
+  DrawSoftKeys(left, right)
+  Note(text)                 a message box; any key closes it
+  Query(title, prompt)       one line of input; "" if Esc is pressed
+
+The colours are the constants KZelleTitleFg, KZelleTitleBg, KZelleSelFg
+and KZelleSelBg at the top of zui.kbi.

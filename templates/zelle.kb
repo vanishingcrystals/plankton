@@ -1,0 +1,32 @@
+' %NAME%.kb
+' started %DATE%
+
+#INCLUDE "zelle.kbi"
+
+SUB MainL()
+    DIM menu AS CMenu = NEWL CMenu("%NAME%")
+    PUSHL menu
+    menu.AddL("Say hello")
+    menu.AddL("Time")
+    menu.AddL("Exit")
+    DO
+        SELECT CASE menu.RunL()
+        CASE 0
+            DIM who$ = Query("Hello", "Your name:")
+            IF LEN(who$) THEN Note("Hello, " & who$)
+        CASE 1
+            Note(TIME$())
+        CASE ELSE
+            EXIT DO
+        END SELECT
+    LOOP
+    POPANDDESTROY
+END SUB
+
+SYNC ON
+TRAPD err
+    MainL()
+END TRAP
+SYNC OFF
+CLS
+IF err THEN PRINT ERRTEXT(err)

@@ -1,0 +1,4077 @@
+; plankton.hlp - made by tools/mkhelp.py; edit the sources, not this file
+@topic CMD-LEN
+@title LEN
+@keys LEN
+# LEN
+
+	result = LEN(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: Integer (pure)
+
+Returns the length of the string in bytes.
+
+	PRINT LEN("Zuse")          ' 4
+
+See also: {ULEN|CMD-ULEN}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-ULEN
+@title ULEN
+@keys ULEN
+# ULEN
+
+	result = ULEN(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: Integer (pure)
+
+Returns the number of characters in the string, counting each UTF-8
+sequence once. kalkülBASIC addition.
+
+	PRINT LEN("Kalkül"); " "; ULEN("Kalkül")   ' 7 6
+
+See also: {LEN|CMD-LEN}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-LEFT
+@title LEFT
+@keys LEFT
+# LEFT
+
+	result = LEFT(String, Count)
+
+Parameters
+
+  - String (String): the text
+  - Count (Integer): how many bytes to take
+
+Returns: String (pure)
+
+Returns the first Count bytes of the string. A Count of zero or less
+gives an empty string; a Count beyond the end gives the whole string.
+
+	PRINT LEFT("Plankalkül", 4)   ' Plan
+
+See also: {RIGHT|CMD-RIGHT}, {MID|CMD-MID}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-RIGHT
+@title RIGHT
+@keys RIGHT
+# RIGHT
+
+	result = RIGHT(String, Count)
+
+Parameters
+
+  - String (String): the text
+  - Count (Integer): how many bytes to take
+
+Returns: String (pure)
+
+Returns the last Count bytes of the string.
+
+	PRINT RIGHT("Zuse Z3", 2)   ' Z3
+
+See also: {LEFT|CMD-LEFT}, {MID|CMD-MID}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-MID
+@title MID
+@keys MID
+# MID
+
+	result = MID(String, Start [, Count])
+
+Parameters
+
+  - String (String): the text
+  - Start (Integer): position of the first byte, from 1
+  - Count (Integer): optional; how many bytes. Without it, the rest of
+    the string
+
+Returns: String (pure)
+
+Returns part of a string. A Start outside the string gives an empty
+string. There is no MID statement for overwriting part of a string.
+
+	PRINT MID("Plankalkül", 5, 4)   ' kalk
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-UCASE
+@title UCASE
+@keys UCASE
+# UCASE
+
+	result = UCASE(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: String (pure)
+
+Returns the string with the ASCII letters a to z made upper case.
+Other characters are left as they are.
+
+	PRINT UCASE("plan")   ' PLAN
+
+See also: {LCASE|CMD-LCASE}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-LCASE
+@title LCASE
+@keys LCASE
+# LCASE
+
+	result = LCASE(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: String (pure)
+
+Returns the string with the ASCII letters A to Z made lower case.
+
+	PRINT LCASE("PLAN")   ' plan
+
+See also: {UCASE|CMD-UCASE}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-LTRIM
+@title LTRIM
+@keys LTRIM
+# LTRIM
+
+	result = LTRIM(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: String (pure)
+
+Removes spaces and tabs from the start of the string.
+
+	PRINT "["; LTRIM("   x"); "]"   ' [x]
+
+See also: {RTRIM|CMD-RTRIM}, {TRIM|CMD-TRIM}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-RTRIM
+@title RTRIM
+@keys RTRIM
+# RTRIM
+
+	result = RTRIM(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: String (pure)
+
+Removes spaces and tabs from the end of the string.
+
+	PRINT "["; RTRIM("x   "); "]"   ' [x]
+
+See also: {LTRIM|CMD-LTRIM}, {TRIM|CMD-TRIM}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-TRIM
+@title TRIM
+@keys TRIM
+# TRIM
+
+	result = TRIM(String)
+
+Parameters
+
+  - String (String): the text
+
+Returns: String (pure)
+
+Removes spaces and tabs from both ends of the string.
+
+	PRINT "["; TRIM("  x  "); "]"   ' [x]
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-INSTR
+@title INSTR
+@keys INSTR
+# INSTR
+
+	result = INSTR([Start,] String, Find)
+
+Parameters
+
+  - Start (Integer): optional; position to start searching from,
+    default 1
+  - String (String): the text to search
+  - Find (String): the text to look for
+
+Returns: Integer (pure)
+
+Returns the position of the first occurrence of Find in String at or
+after Start, or 0 if there is none. An empty Find is found at Start.
+
+	PRINT INSTR("Plankalkül", "kal")      ' 5
+	PRINT INSTR(6, "abcabc", "abc")       ' 0
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-CHR
+@title CHR
+@keys CHR
+# CHR
+
+	result = CHR(Code)
+
+Parameters
+
+  - Code (Integer): a Unicode code point, 0 to &H10FFFF
+
+Returns: String (pure)
+
+Returns the character with the given code, encoded as UTF-8. A code
+outside the range panics with KB-ARG 1.
+
+	PRINT CHR(65); CHR(&HFC)   ' Aü
+
+See also: {ASC|CMD-ASC}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-ASC
+@title ASC
+@keys ASC
+# ASC
+
+	result = ASC(String [, Position])
+
+Parameters
+
+  - String (String): the text
+  - Position (Integer): optional; which byte, default 1
+
+Returns: Integer (pure)
+
+Returns the value of one byte of the string, or 0 if Position is
+outside it. For text outside ASCII this is one byte of the UTF-8
+sequence, not the code point.
+
+	PRINT ASC("A")   ' 65
+
+See also: {CHR|CMD-CHR}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-SPACE
+@title SPACE
+@keys SPACE
+# SPACE
+
+	result = SPACE(Count)
+
+Parameters
+
+  - Count (Integer): number of spaces
+
+Returns: String (pure)
+
+Returns a string of Count spaces.
+
+	PRINT "["; SPACE(3); "]"   ' [   ]
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-STR
+@title STR
+@keys STR
+# STR
+
+	result = STR(Value)
+
+Parameters
+
+  - Value (any number, BITS or Boolean): the value to convert
+
+Returns: String (pure)
+
+Returns the value as text, in the same form PRINT uses. A string is
+returned unchanged. No space is put in front of positive numbers.
+
+	PRINT "[" & STR(42) & "] [" & STR(2.5) & "] [" & STR(TRUE) & "]"   ' [42] [2.5] [true]
+
+See also: {VAL|CMD-VAL}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-HEX
+@title HEX
+@keys HEX
+# HEX
+
+	result = HEX(Value [, Digits])
+
+Parameters
+
+  - Value (Integer): the number
+  - Digits (Integer): optional; pad with zeros to at least this many
+    digits
+
+Returns: String (pure)
+
+Returns the number in hexadecimal, upper case, without a prefix.
+Negative numbers show their 64-bit two's complement form.
+
+	PRINT HEX(255); " "; HEX(10, 4)   ' FF 000A
+
+See also: {BIN|CMD-BIN}, {ZUSE|CMD-ZUSE}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-BIN
+@title BIN
+@keys BIN
+# BIN
+
+	result = BIN(Value [, Digits])
+
+Parameters
+
+  - Value (Integer): the number
+  - Digits (Integer): optional; pad with zeros
+
+Returns: String (pure)
+
+Returns the number in binary.
+
+	PRINT BIN(10, 8)   ' 00001010
+
+See also: {HEX|CMD-HEX}, {ZUSE|CMD-ZUSE}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-ZUSE
+@title ZUSE
+@keys ZUSE
+# ZUSE
+
+	result = ZUSE(Value [, Digits])
+
+Parameters
+
+  - Value (Integer): the number
+  - Digits (Integer): optional; pad with zeros
+
+Returns: String (pure)
+
+Returns the number in binary written the way Zuse wrote it, with L for
+one and 0 for zero. The result can be read back with an &Z literal.
+kalkülBASIC addition.
+
+	PRINT ZUSE(9, 4)   ' L00L
+
+See also: {BIN|CMD-BIN}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-VAL
+@title VAL
+@keys VAL
+# VAL
+
+	result = VAL(String)
+
+Parameters
+
+  - String (String): text holding a number
+
+Returns: Real (pure)
+
+Converts text to a REAL. Leading spaces are skipped. Text that is not
+a number gives 0, as in BASIC; use PARSEREALL when bad input should be
+an error.
+
+	PRINT VAL("2.5") * 2   ' 5
+
+See also: {VALINT|CMD-VALINT}, {PARSEREALL|CMD-PARSEREALL}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-VALINT
+@title VALINT
+@keys VALINT
+# VALINT
+
+	result = VALINT(String)
+
+Parameters
+
+  - String (String): text holding a whole number
+
+Returns: Integer (pure)
+
+Converts text to an INTEGER. &H and &B prefixes are understood. Text
+that is not a number gives 0.
+
+	PRINT VALINT("&HFF")   ' 255
+
+See also: {VAL|CMD-VAL}, {PARSEINTL|CMD-PARSEINTL}
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-PARSEINTL
+@title PARSEINTL
+@keys PARSEINTL
+# PARSEINTL
+
+	result = PARSEINTL(String)
+
+Parameters
+
+  - String (String): text holding a whole number
+
+Returns: Integer (pure)
+
+Leaves: KErrArgument, KErrOverflow
+
+Converts text to an INTEGER, like VALINT, but leaves with KErrArgument
+if the whole string is not a number and with KErrOverflow if it does
+not fit. Spaces around the number are allowed.
+
+	TRAPD err
+	    PRINT PARSEINTL("12x")
+	END TRAP
+	PRINT ERRTEXT(err)   ' KErrArgument
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-PARSEREALL
+@title PARSEREALL
+@keys PARSEREALL
+# PARSEREALL
+
+	result = PARSEREALL(String)
+
+Parameters
+
+  - String (String): text holding a number
+
+Returns: Real (pure)
+
+Leaves: KErrArgument
+
+Converts text to a REAL, like VAL, but leaves with KErrArgument if the
+whole string is not a number.
+
+	PRINT PARSEREALL("6.02e23")   ' 6.02e+23
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-ERRTEXT
+@title ERRTEXT
+@keys ERRTEXT
+# ERRTEXT
+
+	result = ERRTEXT(Code)
+
+Parameters
+
+  - Code (Integer): an error code
+
+Returns: String (pure)
+
+Returns the name of a system error code, such as "KErrNotFound" for
+-1, or "error n" for codes without a name.
+
+	PRINT ERRTEXT(KErrEof)   ' KErrEof
+
+{Strings|COMMANDS-STRINGS}
+@topic CMD-PLATFORM
+@title PLATFORM
+@keys PLATFORM
+# PLATFORM
+
+	result = PLATFORM()
+
+Returns: String (pure)
+
+Returns the operating system the program was built for: "linux",
+"windows", "macos", "bsd" or "unknown".
+
+	PRINT "built for "; PLATFORM()
+
+{Strings|COMMANDS-STRINGS}
+@topic COMMANDS-STRINGS
+@title Strings
+# Strings
+
+Positions in strings count from 1, as in BASIC. Lengths and positions
+are in bytes; the text is UTF-8.
+
+  {LEN|CMD-LEN}
+  {ULEN|CMD-ULEN}
+  {LEFT|CMD-LEFT}
+  {RIGHT|CMD-RIGHT}
+  {MID|CMD-MID}
+  {UCASE|CMD-UCASE}
+  {LCASE|CMD-LCASE}
+  {LTRIM|CMD-LTRIM}
+  {RTRIM|CMD-RTRIM}
+  {TRIM|CMD-TRIM}
+  {INSTR|CMD-INSTR}
+  {CHR|CMD-CHR}
+  {ASC|CMD-ASC}
+  {SPACE|CMD-SPACE}
+  {STR|CMD-STR}
+  {HEX|CMD-HEX}
+  {BIN|CMD-BIN}
+  {ZUSE|CMD-ZUSE}
+  {VAL|CMD-VAL}
+  {VALINT|CMD-VALINT}
+  {PARSEINTL|CMD-PARSEINTL}
+  {PARSEREALL|CMD-PARSEREALL}
+  {ERRTEXT|CMD-ERRTEXT}
+  {PLATFORM|CMD-PLATFORM}
+@topic CMD-ABS
+@title ABS
+@keys ABS
+# ABS
+
+	result = ABS(Value)
+
+Parameters
+
+  - Value (Integer or Real): the number
+
+Returns: same as Value (pure)
+
+Returns the absolute value. ABS(KMinInteger) panics with KB-ARITH 1,
+because the result does not fit.
+
+	PRINT ABS(-7); " "; ABS(-2.5)   ' 7 2.5
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-SGN
+@title SGN
+@keys SGN
+# SGN
+
+	result = SGN(Value)
+
+Parameters
+
+  - Value (Integer or Real): the number
+
+Returns: Integer (pure)
+
+Returns -1, 0 or 1 according to the sign of the value.
+
+	PRINT SGN(-3.2)   ' -1
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-MIN
+@title MIN
+@keys MIN
+# MIN
+
+	result = MIN(A, B)
+
+Parameters
+
+  - A (Integer or Real)
+  - B (Integer or Real)
+
+Returns: INTEGER, or REAL if either is REAL (pure)
+
+Returns the smaller of two numbers.
+
+	PRINT MIN(3, 1.5)   ' 1.5
+
+See also: {MAX|CMD-MAX}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-MAX
+@title MAX
+@keys MAX
+# MAX
+
+	result = MAX(A, B)
+
+Parameters
+
+  - A (Integer or Real)
+  - B (Integer or Real)
+
+Returns: INTEGER, or REAL if either is REAL (pure)
+
+Returns the larger of two numbers.
+
+	PRINT MAX(4, 9)   ' 9
+
+See also: {MIN|CMD-MIN}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-SQR
+@title SQR
+@keys SQR
+# SQR
+
+	result = SQR(Value)
+
+Parameters
+
+  - Value (Real): a number, not negative
+
+Returns: Real (pure)
+
+Returns the square root. SQRT is the same function. A negative value
+panics with KB-ARITH 4.
+
+	PRINT SQR(2)   ' 1.4142135623731
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-SIN-COS-TAN
+@title SIN COS TAN
+@keys SIN COS TAN|SIN|COS|TAN
+# SIN COS TAN
+
+	result = SIN(Radians)
+
+Parameters
+
+  - Radians (Real): an angle in radians
+
+Returns: Real (pure)
+
+The trigonometric functions. COS and TAN are written the same way.
+
+	PRINT SIN(KPi / 2)   ' 1
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-ATN
+@title ATN
+@keys ATN
+# ATN
+
+	result = ATN(Value)
+
+Parameters
+
+  - Value (Real)
+
+Returns: Real (pure)
+
+Returns the arc tangent in radians, between -pi/2 and pi/2.
+
+	PRINT ATN(1) * 4   ' 3.14159265358979
+
+See also: {ATAN2|CMD-ATAN2}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-ATAN2
+@title ATAN2
+@keys ATAN2
+# ATAN2
+
+	result = ATAN2(Y, X)
+
+Parameters
+
+  - Y (Real)
+  - X (Real)
+
+Returns: Real (pure)
+
+Returns the angle of the point (X, Y) in radians, between -pi and pi.
+
+	PRINT ATAN2(1, -1)
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-EXP
+@title EXP
+@keys EXP
+# EXP
+
+	result = EXP(Value)
+
+Parameters
+
+  - Value (Real)
+
+Returns: Real (pure)
+
+Returns e raised to the power Value.
+
+	PRINT EXP(1)   ' 2.71828182845905
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-LOG
+@title LOG
+@keys LOG
+# LOG
+
+	result = LOG(Value)
+
+Parameters
+
+  - Value (Real): a number above zero
+
+Returns: Real (pure)
+
+Returns the natural logarithm. A value of zero or less panics with
+KB-ARITH 4.
+
+	PRINT LOG(EXP(2))   ' 2
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-INT
+@title INT
+@keys INT
+# INT
+
+	result = INT(Value)
+
+Parameters
+
+  - Value (Real)
+
+Returns: Integer (pure)
+
+Rounds down to the next whole number and returns it as an INTEGER. A
+value that does not fit an INTEGER panics with KB-ARITH 3.
+
+	PRINT INT(2.7); " "; INT(-2.5)   ' 2 -3
+
+See also: {FIX|CMD-FIX}, {CINT|CMD-CINT}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-FIX
+@title FIX
+@keys FIX
+# FIX
+
+	result = FIX(Value)
+
+Parameters
+
+  - Value (Real)
+
+Returns: Integer (pure)
+
+Drops the fraction, rounding toward zero.
+
+	PRINT FIX(-2.5)   ' -2
+
+See also: {INT|CMD-INT}, {CINT|CMD-CINT}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-CINT
+@title CINT
+@keys CINT
+# CINT
+
+	result = CINT(Value)
+
+Parameters
+
+  - Value (Real)
+
+Returns: Integer (pure)
+
+Rounds to the nearest whole number; halves go away from zero.
+
+	PRINT CINT(2.5); " "; CINT(-2.5)   ' 3 -3
+
+See also: {INT|CMD-INT}, {FIX|CMD-FIX}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-CREAL
+@title CREAL
+@keys CREAL
+# CREAL
+
+	result = CREAL(Value)
+
+Parameters
+
+  - Value (Integer or Real)
+
+Returns: Real (pure)
+
+Returns the value as a REAL. Rarely needed, since INTEGER becomes REAL
+by itself.
+
+	PRINT CREAL(7) / 2   ' 3.5
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-POPCOUNT
+@title POPCOUNT
+@keys POPCOUNT
+# POPCOUNT
+
+	result = POPCOUNT(Value)
+
+Parameters
+
+  - Value (Integer or BITS)
+
+Returns: Integer (pure)
+
+Returns the number of one bits in the value.
+
+	PRINT POPCOUNT(&B1011)   ' 3
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-RGB
+@title RGB
+@keys RGB
+# RGB
+
+	result = RGB(Red, Green, Blue)
+
+Parameters
+
+  - Red (Integer): 0 to 255
+  - Green (Integer): 0 to 255
+  - Blue (Integer): 0 to 255
+
+Returns: Integer (pure)
+
+Combines three colour components into one colour value for INK.
+
+	INK RGB(255, 128, 0), -1
+
+See also: {INK|CMD-INK}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-RND
+@title RND
+@keys RND
+# RND
+
+	result = RND()
+	result = RND(Range)
+
+Parameters
+
+  - Range (Integer): optional; the highest number wanted
+
+Returns: REAL without Range, INTEGER with it
+
+Without an argument, returns a REAL from 0 up to but not including 1.
+With a Range, returns a whole number from 0 to Range inclusive. The
+generator is the same on every platform, so a program gives the same
+numbers each run until RANDOMIZE gives it another seed.
+
+	RANDOMIZE TIMER()
+	PRINT "die: "; RND(5) + 1
+
+See also: {RANDOMIZE|CMD-RANDOMIZE}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-TIMER
+@title TIMER
+@keys TIMER
+# TIMER
+
+	result = TIMER()
+
+Returns: Integer
+
+Returns the number of milliseconds since the program started.
+
+	DIM t AS INTEGER = TIMER()
+	WAIT 100
+	PRINT TIMER() - t; " ms"
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-DATE
+@title DATE
+@keys DATE
+# DATE
+
+	result = DATE()
+
+Returns: String
+
+Returns today's date as mm-dd-yyyy. DATE$ is the same.
+
+	PRINT DATE$()
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-TIME
+@title TIME
+@keys TIME
+# TIME
+
+	result = TIME()
+
+Returns: String
+
+Returns the time as hh:mm:ss. TIME$ is the same.
+
+	PRINT TIME$()
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-COMMAND
+@title COMMAND
+@keys COMMAND
+# COMMAND
+
+	result = COMMAND(Index)
+
+Parameters
+
+  - Index (Integer): 0 for the program itself, 1 for the first
+    argument
+
+Returns: String
+
+Returns a command line argument, or an empty string if there is no
+such argument.
+
+	FOR k = 1 TO ARGC()
+	    PRINT COMMAND$(k)
+	NEXT
+
+See also: {ARGC|CMD-ARGC}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic CMD-ARGC
+@title ARGC
+@keys ARGC
+# ARGC
+
+	result = ARGC()
+
+Returns: Integer
+
+Returns the number of command line arguments, not counting the program
+name.
+
+	PRINT ARGC(); " argument(s)"
+
+See also: {COMMAND|CMD-COMMAND}
+
+{Numbers|COMMANDS-NUMBERS}
+@topic COMMANDS-NUMBERS
+@title Numbers
+# Numbers
+
+Functions marked as numeric accept INTEGER or REAL; if any argument is
+REAL the result is REAL.
+
+  {ABS|CMD-ABS}
+  {SGN|CMD-SGN}
+  {MIN|CMD-MIN}
+  {MAX|CMD-MAX}
+  {SQR|CMD-SQR}
+  {SIN COS TAN|CMD-SIN-COS-TAN}
+  {ATN|CMD-ATN}
+  {ATAN2|CMD-ATAN2}
+  {EXP|CMD-EXP}
+  {LOG|CMD-LOG}
+  {INT|CMD-INT}
+  {FIX|CMD-FIX}
+  {CINT|CMD-CINT}
+  {CREAL|CMD-CREAL}
+  {POPCOUNT|CMD-POPCOUNT}
+  {RGB|CMD-RGB}
+  {RND|CMD-RND}
+  {TIMER|CMD-TIMER}
+  {DATE|CMD-DATE}
+  {TIME|CMD-TIME}
+  {COMMAND|CMD-COMMAND}
+  {ARGC|CMD-ARGC}
+@topic CMD-CLS
+@title CLS
+@keys CLS
+# CLS
+
+	CLS
+
+Returns: nothing; this is a statement
+
+Clears the screen (or, after SYNC ON, the frame buffer) in the current
+INK background colour and moves the cursor to the top left.
+
+	CLS
+	PRINT "fresh screen"
+
+See also: {INK|CMD-INK}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-INK
+@title INK
+@keys INK
+# INK
+
+	INK Foreground Color, Background Color
+
+Parameters
+
+  - Foreground Color (Integer): an RGB() value, or -1 for the
+    terminal's own colour
+  - Background Color (Integer): an RGB() value, or -1
+
+Returns: nothing; this is a statement
+
+Sets the colours used by PRINT, TEXT and CLS from now on.
+
+	INK RGB(255, 255, 0), RGB(0, 0, 128)
+	PRINT "yellow on blue"
+	INK -1, -1
+
+See also: {RGB|CMD-RGB}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SET-CURSOR
+@title SET CURSOR
+@keys SET CURSOR
+# SET CURSOR
+
+	SET CURSOR X, Y
+
+Parameters
+
+  - X (Integer): column
+  - Y (Integer): row
+
+Returns: nothing; this is a statement
+
+Moves the PRINT position.
+
+	SET CURSOR 10, 5
+	PRINT "here"
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-TEXT
+@title TEXT
+@keys TEXT
+# TEXT
+
+	TEXT X, Y, String
+
+Parameters
+
+  - X (Integer): column
+  - Y (Integer): row
+  - String (String): the text
+
+Returns: nothing; this is a statement
+
+Writes text at a position without moving the PRINT position.
+
+	TEXT 0, 0, "score: 100"
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SYNC-ON
+@title SYNC ON
+@keys SYNC ON|SYNC|ON
+# SYNC ON
+
+	SYNC ON
+
+Returns: nothing; this is a statement
+
+Switches to manual refresh. From now on CLS, PRINT and TEXT draw into
+a frame buffer the size of the terminal, and nothing is shown until
+SYNC. Only the rows that changed since the last SYNC are sent to the
+terminal, so animation does not flicker.
+
+	SYNC ON
+	DO
+	    CLS
+	    TEXT RND(70), RND(20), "*"
+	    SYNC
+	LOOP UNTIL LEN(INKEY()) > 0
+
+See also: {SYNC|CMD-SYNC}, {SYNC OFF|CMD-SYNC-OFF}, {SYNC RATE|CMD-SYNC-RATE}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SYNC-OFF
+@title SYNC OFF
+@keys SYNC OFF|OFF
+# SYNC OFF
+
+	SYNC OFF
+
+Returns: nothing; this is a statement
+
+Shows the frame buffer one last time and returns to immediate output.
+
+	SYNC OFF
+
+See also: {SYNC ON|CMD-SYNC-ON}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SYNC
+@title SYNC
+# SYNC
+
+	SYNC
+
+Returns: nothing; this is a statement
+
+Shows the frame buffer (after SYNC ON) and then waits as long as
+needed to keep to the SYNC RATE. Without SYNC ON it only flushes
+output.
+
+	SYNC
+
+See also: {SYNC ON|CMD-SYNC-ON}, {SYNC RATE|CMD-SYNC-RATE}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SYNC-RATE
+@title SYNC RATE
+@keys SYNC RATE|RATE
+# SYNC RATE
+
+	SYNC RATE Rate
+
+Parameters
+
+  - Rate (Integer): frames per second; 0 for no limit
+
+Returns: nothing; this is a statement
+
+Sets the highest number of frames per second SYNC allows. The default
+is no limit.
+
+	SYNC ON
+	SYNC RATE 30
+
+See also: {SYNC|CMD-SYNC}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-WAIT
+@title WAIT
+@keys WAIT
+# WAIT
+
+	WAIT Milliseconds
+
+Parameters
+
+  - Milliseconds (Integer): how long to pause
+
+Returns: nothing; this is a statement
+
+Pauses the program. SLEEP is another name for it.
+
+	PRINT "wait for it"
+	WAIT 500
+	PRINT "now"
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-WAIT-KEY
+@title WAIT KEY
+@keys WAIT KEY|KEY
+# WAIT KEY
+
+	WAIT KEY
+
+Returns: nothing; this is a statement
+
+Waits until a key is pressed. The key is consumed.
+
+	PRINT "press a key"
+	WAIT KEY
+
+See also: {INKEY|CMD-INKEY}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-INKEY
+@title INKEY
+@keys INKEY
+# INKEY
+
+	result = INKEY()
+
+Returns: String
+
+Returns the next waiting key as a one-character string, or an empty
+string if no key is waiting. It does not wait. INKEY$ is the same. On
+a terminal, keys are read without echo; special keys arrive as their
+escape sequence, one byte per call.
+
+	DO
+	    DIM k AS STRING = INKEY()
+	    IF k <> "" THEN PRINT "you pressed "; k
+	LOOP UNTIL k = "q"
+
+See also: {WAIT KEY|CMD-WAIT-KEY}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SCREEN-WIDTH
+@title SCREEN WIDTH
+@keys SCREEN WIDTH
+# SCREEN WIDTH
+
+	result = SCREEN WIDTH()
+
+Returns: Integer
+
+Returns the width of the terminal in columns, or 80 if it cannot be
+found.
+
+	PRINT SCREEN WIDTH(); " x "; SCREEN HEIGHT()
+
+See also: {SCREEN HEIGHT|CMD-SCREEN-HEIGHT}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SCREEN-HEIGHT
+@title SCREEN HEIGHT
+@keys SCREEN HEIGHT
+# SCREEN HEIGHT
+
+	result = SCREEN HEIGHT()
+
+Returns: Integer
+
+Returns the height of the terminal in rows, or 25 if it cannot be
+found.
+
+	PRINT SCREEN HEIGHT()
+
+See also: {SCREEN WIDTH|CMD-SCREEN-WIDTH}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-HIDE-CURSOR
+@title HIDE CURSOR
+@keys HIDE CURSOR
+# HIDE CURSOR
+
+	HIDE CURSOR
+
+Returns: nothing; this is a statement
+
+Hides the terminal cursor. It is shown again when the program ends.
+
+	HIDE CURSOR
+
+See also: {SHOW CURSOR|CMD-SHOW-CURSOR}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-SHOW-CURSOR
+@title SHOW CURSOR
+@keys SHOW CURSOR
+# SHOW CURSOR
+
+	SHOW CURSOR
+
+Returns: nothing; this is a statement
+
+Shows the terminal cursor again.
+
+	SHOW CURSOR
+
+See also: {HIDE CURSOR|CMD-HIDE-CURSOR}
+
+{Console|COMMANDS-CONSOLE}
+@topic CMD-RANDOMIZE
+@title RANDOMIZE
+@keys RANDOMIZE
+# RANDOMIZE
+
+	RANDOMIZE Seed
+
+Parameters
+
+  - Seed (Integer): any number
+
+Returns: nothing; this is a statement
+
+Starts the random number generator from the given seed. The same seed
+always gives the same sequence.
+
+	RANDOMIZE 1941
+	PRINT RND(99)
+
+See also: {RND|CMD-RND}
+
+{Console|COMMANDS-CONSOLE}
+@topic COMMANDS-CONSOLE
+@title Console
+# Console
+
+The text screen is addressed in columns and rows from 0, top left.
+Colours use 24-bit terminal escape codes; on Windows the program
+switches the console to accept them. Without SYNC ON everything
+appears at once; with SYNC ON, drawing goes to a frame buffer that
+SYNC shows.
+
+  {CLS|CMD-CLS}
+  {INK|CMD-INK}
+  {SET CURSOR|CMD-SET-CURSOR}
+  {TEXT|CMD-TEXT}
+  {SYNC ON|CMD-SYNC-ON}
+  {SYNC OFF|CMD-SYNC-OFF}
+  {SYNC|CMD-SYNC}
+  {SYNC RATE|CMD-SYNC-RATE}
+  {WAIT|CMD-WAIT}
+  {WAIT KEY|CMD-WAIT-KEY}
+  {INKEY|CMD-INKEY}
+  {SCREEN WIDTH|CMD-SCREEN-WIDTH}
+  {SCREEN HEIGHT|CMD-SCREEN-HEIGHT}
+  {HIDE CURSOR|CMD-HIDE-CURSOR}
+  {SHOW CURSOR|CMD-SHOW-CURSOR}
+  {RANDOMIZE|CMD-RANDOMIZE}
+@topic CMD-OPEN-TO-READ
+@title OPEN TO READ
+@keys OPEN TO READ|OPEN|TO|READ
+# OPEN TO READ
+
+	OPEN TO READ File Number, Filename
+
+Parameters
+
+  - File Number (Integer): 1 to 64
+  - Filename (String): the file to read
+
+Returns: nothing; this is a statement
+
+Leaves: KErrNotFound if the file does not exist, KErrAccessDenied,
+KErrInUse if the number is already open
+
+Opens a file for reading.
+
+	OPEN TO READ 1, "data.txt"
+	PUSHL FILE 1
+	...
+	POPANDDESTROY
+
+See also: {READ STRING|CMD-READ-STRING}, {CLOSE FILE|CMD-CLOSE-FILE}
+
+{Files|COMMANDS-FILES}
+@topic CMD-OPEN-TO-WRITE
+@title OPEN TO WRITE
+@keys OPEN TO WRITE
+# OPEN TO WRITE
+
+	OPEN TO WRITE File Number, Filename
+
+Parameters
+
+  - File Number (Integer): 1 to 64
+  - Filename (String): the file to create
+
+Returns: nothing; this is a statement
+
+Leaves: KErrAlreadyExists, KErrAccessDenied, KErrInUse, KErrDiskFull
+
+Creates a file for writing. The file must not exist already: OPEN TO
+WRITE never overwrites. Delete the old file first, or use OPEN TO
+APPEND.
+
+	IF FILE EXIST("out.txt") THEN DELETE FILE "out.txt"
+	OPEN TO WRITE 1, "out.txt"
+	WRITE STRING 1, "hello"
+	CLOSE FILE 1
+
+See also: {OPEN TO APPEND|CMD-OPEN-TO-APPEND}, {WRITE STRING|CMD-WRITE-STRING}
+
+{Files|COMMANDS-FILES}
+@topic CMD-OPEN-TO-APPEND
+@title OPEN TO APPEND
+@keys OPEN TO APPEND
+# OPEN TO APPEND
+
+	OPEN TO APPEND File Number, Filename
+
+Parameters
+
+  - File Number (Integer): 1 to 64
+  - Filename (String): the file
+
+Returns: nothing; this is a statement
+
+Leaves: KErrAccessDenied, KErrInUse
+
+Opens a file for writing at its end, creating it if it does not exist.
+kalkülBASIC addition.
+
+	OPEN TO APPEND 3, "log.txt"
+	WRITE STRING 3, TIME$() & " started"
+	CLOSE FILE 3
+
+See also: {OPEN TO WRITE|CMD-OPEN-TO-WRITE}
+
+{Files|COMMANDS-FILES}
+@topic CMD-READ-STRING
+@title READ STRING
+@keys READ STRING
+# READ STRING
+
+	READ STRING File Number, Variable String
+
+Parameters
+
+  - File Number (Integer): an open file
+  - Variable String (String variable): receives the line
+
+Returns: nothing; this is a statement
+
+Leaves: KErrEof when there is nothing left to read
+
+Reads the next line into the variable, without its line ending (LF or
+CR LF).
+
+	DIM line$
+	WHILE NOT FILE END(1)
+	    READ STRING 1, line$
+	    PRINT line$
+	WEND
+
+See also: {FILE END|CMD-FILE-END}
+
+{Files|COMMANDS-FILES}
+@topic CMD-WRITE-STRING
+@title WRITE STRING
+@keys WRITE STRING
+# WRITE STRING
+
+	WRITE STRING File Number, String
+
+Parameters
+
+  - File Number (Integer): a file open for writing
+  - String (String): the line
+
+Returns: nothing; this is a statement
+
+Leaves: KErrWrite if the write fails
+
+Writes the string and a line feed.
+
+	WRITE STRING 1, "one line"
+
+{Files|COMMANDS-FILES}
+@topic CMD-CLOSE-FILE
+@title CLOSE FILE
+@keys CLOSE FILE
+# CLOSE FILE
+
+	CLOSE FILE File Number
+
+Parameters
+
+  - File Number (Integer): an open file
+
+Returns: nothing; this is a statement
+
+Closes the file. Closing a file number that is not open panics with
+KB-FILE 1.
+
+	CLOSE FILE 1
+
+{Files|COMMANDS-FILES}
+@topic CMD-DELETE-FILE
+@title DELETE FILE
+@keys DELETE FILE
+# DELETE FILE
+
+	DELETE FILE Filename
+
+Parameters
+
+  - Filename (String): the file
+
+Returns: nothing; this is a statement
+
+Leaves: KErrNotFound, KErrAccessDenied
+
+Deletes a file.
+
+	DELETE FILE "old.txt"
+
+{Files|COMMANDS-FILES}
+@topic CMD-FILE-EXIST
+@title FILE EXIST
+@keys FILE EXIST
+# FILE EXIST
+
+	result = FILE EXIST(Filename)
+
+Parameters
+
+  - Filename (String)
+
+Returns: Boolean
+
+Returns TRUE if the file exists and can be opened for reading.
+
+	PRINT FILE EXIST("data.txt")
+
+{Files|COMMANDS-FILES}
+@topic CMD-FILE-END
+@title FILE END
+@keys FILE END|FILE|END
+# FILE END
+
+	result = FILE END(File Number)
+
+Parameters
+
+  - File Number (Integer): an open file
+
+Returns: Boolean
+
+Returns TRUE if nothing is left to read.
+
+	WHILE NOT FILE END(1)
+	    READ STRING 1, line$
+	WEND
+
+{Files|COMMANDS-FILES}
+@topic CMD-FILE-OPEN
+@title FILE OPEN
+@keys FILE OPEN
+# FILE OPEN
+
+	result = FILE OPEN(File Number)
+
+Parameters
+
+  - File Number (Integer)
+
+Returns: Boolean
+
+Returns TRUE if the file number is open.
+
+	IF FILE OPEN(1) THEN CLOSE FILE 1
+
+{Files|COMMANDS-FILES}
+@topic COMMANDS-FILES
+@title Files
+# Files
+
+Files are numbered from 1 to 64. Commands that can fail leave with a
+system error code, so routines that use them end in L. A file can be
+put on the cleanup stack with PUSHL FILE n.
+
+  {OPEN TO READ|CMD-OPEN-TO-READ}
+  {OPEN TO WRITE|CMD-OPEN-TO-WRITE}
+  {OPEN TO APPEND|CMD-OPEN-TO-APPEND}
+  {READ STRING|CMD-READ-STRING}
+  {WRITE STRING|CMD-WRITE-STRING}
+  {CLOSE FILE|CMD-CLOSE-FILE}
+  {DELETE FILE|CMD-DELETE-FILE}
+  {FILE EXIST|CMD-FILE-EXIST}
+  {FILE END|CMD-FILE-END}
+  {FILE OPEN|CMD-FILE-OPEN}
+@topic CMD-MAKE-MEMBLOCK
+@title MAKE MEMBLOCK
+@keys MAKE MEMBLOCK
+# MAKE MEMBLOCK
+
+	MAKE MEMBLOCK Memblock Number, Size in Bytes
+
+Parameters
+
+  - Memblock Number (Integer): 1 to 1024
+  - Size in Bytes (Integer): at least 1
+
+Returns: nothing; this is a statement
+
+Leaves: KErrAlreadyExists if the number is taken, KErrArgument for a
+bad size, KErrNoMemory
+
+Creates a memblock filled with zero bytes.
+
+	MAKE MEMBLOCK 1, 256
+	PUSHL MEMBLOCK 1
+
+See also: {DELETE MEMBLOCK|CMD-DELETE-MEMBLOCK}
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-DELETE-MEMBLOCK
+@title DELETE MEMBLOCK
+@keys DELETE MEMBLOCK
+# DELETE MEMBLOCK
+
+	DELETE MEMBLOCK Memblock Number
+
+Parameters
+
+  - Memblock Number (Integer): an existing memblock
+
+Returns: nothing; this is a statement
+
+Frees the memblock. Deleting one that does not exist panics with
+KB-MEM 1.
+
+	DELETE MEMBLOCK 1
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-MEMBLOCK-EXIST
+@title MEMBLOCK EXIST
+@keys MEMBLOCK EXIST
+# MEMBLOCK EXIST
+
+	result = MEMBLOCK EXIST(Memblock Number)
+
+Parameters
+
+  - Memblock Number (Integer)
+
+Returns: Boolean
+
+Returns TRUE if the memblock exists.
+
+	IF MEMBLOCK EXIST(1) THEN DELETE MEMBLOCK 1
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-MEMBLOCK-SIZE
+@title MEMBLOCK SIZE
+@keys MEMBLOCK SIZE
+# MEMBLOCK SIZE
+
+	result = MEMBLOCK SIZE(Memblock Number)
+
+Parameters
+
+  - Memblock Number (Integer)
+
+Returns: Integer
+
+Returns the size in bytes.
+
+	PRINT MEMBLOCK SIZE(1)
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-MEMBLOCK-BYTE
+@title MEMBLOCK BYTE
+@keys MEMBLOCK BYTE
+# MEMBLOCK BYTE
+
+	result = MEMBLOCK BYTE(Memblock Number, Position)
+
+Parameters
+
+  - Memblock Number (Integer)
+  - Position (Integer): from 0
+
+Returns: Integer
+
+Returns the byte at the position, 0 to 255.
+
+	PRINT MEMBLOCK BYTE(1, 0)
+
+See also: {WRITE MEMBLOCK BYTE|CMD-WRITE-MEMBLOCK-BYTE}
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-WRITE-MEMBLOCK-BYTE
+@title WRITE MEMBLOCK BYTE
+@keys WRITE MEMBLOCK BYTE
+# WRITE MEMBLOCK BYTE
+
+	WRITE MEMBLOCK BYTE Memblock Number, Position, Byte
+
+Parameters
+
+  - Memblock Number (Integer)
+  - Position (Integer): from 0
+  - Byte (Integer): only the low 8 bits are stored
+
+Returns: nothing; this is a statement
+
+Writes one byte.
+
+	WRITE MEMBLOCK BYTE 1, 0, 255
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-MEMBLOCK-DWORD
+@title MEMBLOCK DWORD
+@keys MEMBLOCK DWORD
+# MEMBLOCK DWORD
+
+	result = MEMBLOCK DWORD(Memblock Number, Position)
+
+Parameters
+
+  - Memblock Number (Integer)
+  - Position (Integer): from 0
+
+Returns: Integer
+
+Returns the unsigned 32-bit value stored little-endian at the
+position.
+
+	PRINT HEX(MEMBLOCK DWORD(1, 4))
+
+See also: {WRITE MEMBLOCK DWORD|CMD-WRITE-MEMBLOCK-DWORD}
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-WRITE-MEMBLOCK-DWORD
+@title WRITE MEMBLOCK DWORD
+@keys WRITE MEMBLOCK DWORD
+# WRITE MEMBLOCK DWORD
+
+	WRITE MEMBLOCK DWORD Memblock Number, Position, DWord
+
+Parameters
+
+  - Memblock Number (Integer)
+  - Position (Integer): from 0
+  - DWord (Integer): only the low 32 bits are stored
+
+Returns: nothing; this is a statement
+
+Writes four bytes, least significant first.
+
+	WRITE MEMBLOCK DWORD 1, 4, &H12345678
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-MEMBLOCK-BITS
+@title MEMBLOCK BITS
+@keys MEMBLOCK BITS
+# MEMBLOCK BITS
+
+	result = MEMBLOCK BITS(Memblock Number, Bit Position, Width)
+
+Parameters
+
+  - Memblock Number (Integer)
+  - Bit Position (Integer): from 0; bit k is bit k MOD 8 of byte k \ 8
+  - Width (Integer): 1 to 64
+
+Returns: Integer
+
+Reads Width bits starting at a bit position. The first bit read
+becomes bit 0 of the result. kalkülBASIC addition.
+
+	PRINT BIN(MEMBLOCK BITS(1, 3, 5), 5)
+
+See also: {WRITE MEMBLOCK BITS|CMD-WRITE-MEMBLOCK-BITS}
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-WRITE-MEMBLOCK-BITS
+@title WRITE MEMBLOCK BITS
+@keys WRITE MEMBLOCK BITS
+# WRITE MEMBLOCK BITS
+
+	WRITE MEMBLOCK BITS Memblock Number, Bit Position, Width, Value
+
+Parameters
+
+  - Memblock Number (Integer)
+  - Bit Position (Integer): from 0
+  - Width (Integer): 1 to 64
+  - Value (Integer): the low Width bits are stored
+
+Returns: nothing; this is a statement
+
+Writes Width bits starting at a bit position, leaving the bits around
+them unchanged. kalkülBASIC addition.
+
+	WRITE MEMBLOCK BITS 1, 3, 5, &B10111
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic CMD-COPY-MEMBLOCK
+@title COPY MEMBLOCK
+@keys COPY MEMBLOCK
+# COPY MEMBLOCK
+
+	COPY MEMBLOCK From, To, PosFrom, PosTo, Bytes
+
+Parameters
+
+  - From (Integer): source memblock
+  - To (Integer): destination memblock, may be the same
+  - PosFrom (Integer)
+  - PosTo (Integer)
+  - Bytes (Integer): how many bytes
+
+Returns: nothing; this is a statement
+
+Copies bytes from one memblock to another. Overlapping ranges in the
+same memblock are copied correctly.
+
+	COPY MEMBLOCK 1, 2, 0, 0, MEMBLOCK SIZE(1)
+
+{Memblocks|COMMANDS-MEMBLOCKS}
+@topic COMMANDS-MEMBLOCKS
+@title Memblocks
+# Memblocks
+
+A memblock is a numbered block of raw bytes. Numbers run from 1 to
+1024 and positions from 0. Reading or writing outside a block panics
+with KB-MEM 2. kalkülBASIC adds bit-level access, since Zuse's data
+were all built from bits.
+
+  {MAKE MEMBLOCK|CMD-MAKE-MEMBLOCK}
+  {DELETE MEMBLOCK|CMD-DELETE-MEMBLOCK}
+  {MEMBLOCK EXIST|CMD-MEMBLOCK-EXIST}
+  {MEMBLOCK SIZE|CMD-MEMBLOCK-SIZE}
+  {MEMBLOCK BYTE|CMD-MEMBLOCK-BYTE}
+  {WRITE MEMBLOCK BYTE|CMD-WRITE-MEMBLOCK-BYTE}
+  {MEMBLOCK DWORD|CMD-MEMBLOCK-DWORD}
+  {WRITE MEMBLOCK DWORD|CMD-WRITE-MEMBLOCK-DWORD}
+  {MEMBLOCK BITS|CMD-MEMBLOCK-BITS}
+  {WRITE MEMBLOCK BITS|CMD-WRITE-MEMBLOCK-BITS}
+  {COPY MEMBLOCK|CMD-COPY-MEMBLOCK}
+@topic CMD-SCHEDULER-START
+@title SCHEDULER START
+@keys SCHEDULER START
+# SCHEDULER START
+
+	SCHEDULER START
+
+Returns: nothing; this is a statement
+
+Runs the active scheduler: waits for requests of active objects to
+complete and calls their RunL methods, highest priority first, until
+SCHEDULER STOP. May be nested. See the manual, section 10.
+
+	SCHEDULER START
+
+See also: {SCHEDULER STOP|CMD-SCHEDULER-STOP}
+
+{Runtime control|COMMANDS-RUNTIME-CONTROL}
+@topic CMD-SCHEDULER-STOP
+@title SCHEDULER STOP
+@keys SCHEDULER STOP
+# SCHEDULER STOP
+
+	SCHEDULER STOP
+
+Returns: nothing; this is a statement
+
+Makes the innermost SCHEDULER START return once the current RunL has
+finished. Panics with KB-SCHED 9 if no scheduler is running.
+
+	IF iDone THEN SCHEDULER STOP
+
+{Runtime control|COMMANDS-RUNTIME-CONTROL}
+@topic CMD-HEAP-MARK
+@title HEAP MARK
+@keys HEAP MARK|HEAP|MARK
+# HEAP MARK
+
+	HEAP MARK
+
+Returns: nothing; this is a statement
+
+Remembers how many C objects are alive. Marks nest, up to 64 deep.
+
+	HEAP MARK
+
+See also: {HEAP MARKEND|CMD-HEAP-MARKEND}
+
+{Runtime control|COMMANDS-RUNTIME-CONTROL}
+@topic CMD-HEAP-MARKEND
+@title HEAP MARKEND
+@keys HEAP MARKEND
+# HEAP MARKEND
+
+	HEAP MARKEND [Expected Leaks]
+
+Parameters
+
+  - Expected Leaks (Integer): optional; how many more objects may be
+    alive than at HEAP MARK, default 0
+
+Returns: nothing; this is a statement
+
+Compares the number of live C objects with the matching HEAP MARK and
+panics with category ALLOC if the difference is not the expected one.
+The reason number is the difference.
+
+	HEAP MARK
+	DIM s AS CStack = NEWL CStack()
+	DELETE s
+	HEAP MARKEND
+
+{Runtime control|COMMANDS-RUNTIME-CONTROL}
+@topic COMMANDS-RUNTIME-CONTROL
+@title Runtime control
+# Runtime control
+
+Commands for the scheduler, the cleanup stack and the heap checks.
+
+  {SCHEDULER START|CMD-SCHEDULER-START}
+  {SCHEDULER STOP|CMD-SCHEDULER-STOP}
+  {HEAP MARK|CMD-HEAP-MARK}
+  {HEAP MARKEND|CMD-HEAP-MARKEND}
+@topic COMMANDS
+@title Command reference
+@keys COMMANDS
+# Command reference
+
+The builtin commands and functions, grouped by subject. Statement
+commands take their parameters without brackets; functions take them
+in brackets, even when there are none. Names of several words are
+written with single spaces. Functions returning a string may also be
+written with a `$` (`INKEY$()`).
+
+Commands marked pure may be used inside a PLAN. Commands that list
+leave codes can leave, so a routine that uses them outside a TRAP must
+have a name ending in L.
+
+Language keywords (PRINT, DIM, TRAP, the W loops and so on) are
+described in MANUAL.md.
+
+  {Strings|COMMANDS-STRINGS}
+  {Numbers|COMMANDS-NUMBERS}
+  {Console|COMMANDS-CONSOLE}
+  {Files|COMMANDS-FILES}
+  {Memblocks|COMMANDS-MEMBLOCKS}
+  {Runtime control|COMMANDS-RUNTIME-CONTROL}
+@topic MANUAL-1
+@title 1. Programs and source files
+# 1. Programs and source files
+
+A program is one `.kb` file plus whatever it includes. Statements
+outside any routine form the main program and run from top to bottom.
+Routines (`SUB`, `FUNCTION`, `PLAN`), types (`TYPE`, `ENUM`) and top-level
+constants may appear anywhere in the file; kbc reads all declarations
+before it compiles any code, so nothing needs to be declared before it
+is used and there is no need for `DECLARE` (it is accepted and ignored
+at the top level).
+
+	PRINT Twice(21)
+
+	FUNCTION Twice(aX AS INTEGER) AS INTEGER
+	    RETURN aX * 2
+	END FUNCTION
+
+Source files are UTF-8. A byte order mark is skipped. Lines may end in
+LF or CR LF.
+@topic MANUAL-2
+@title 2. Lexical structure
+# 2. Lexical structure
+
+# 2.1 Lines, statements and comments
+
+A statement ends at the end of the line. A colon puts several
+statements on one line. An underscore at the end of a line (after a
+space) continues the statement on the next line.
+
+	a = 1 : b = 2
+	total = a + _
+	        b
+
+Comments:
+
+  Form       Meaning
+  ---------  ----------------------------------------------
+  ' text     to the end of the line
+  REM text   to the end of the line
+  /' ... '/  a block comment, may span lines, does not nest
+
+# 2.2 Names and case
+
+Keywords are not case sensitive: `PRINT`, `Print` and `print` are the same.
+Names you choose are case sensitive: `count` and `Count` are two
+variables. The naming rules depend on case: `iCount` is a field, `KCount`
+a constant, `TCount` a type.
+
+A name starts with a letter or underscore and continues with letters,
+digits and underscores. Letters outside ASCII are allowed (`größe`). A
+name may end in one of the type suffixes `$` (STRING), `#` (REAL) or `%`
+(INTEGER); the suffix is part of the name.
+
+A name whose first letter is lower case and whose second is upper case
+is never a keyword. `iN`, `aS`, `iTo` and `aIf` are ordinary names, so the
+prefixes `i` (member) and `a` (argument) can be put in front of any word.
+
+Inside a `TYPE`, a method may be given a name that is otherwise a
+keyword (`PushL`, `Pop`, `Delete`). Such a method is called through a dot
+(`stack.PushL(1)` or `THIS.PushL(1)`).
+
+`W` and `W0` to `W5` open loops only when they start a statement and are
+followed by `(` or the end of the statement. Elsewhere they are ordinary
+names. `S1.n` (for example `S1.8`) is always read as Zuse's n-bit type.
+
+# 2.3 Literals
+
+  integer
+      Example: 42, -7
+      Notes: 64-bit
+  hexadecimal
+      Example: &HFF
+  octal
+      Example: &O17
+  binary
+      Example: &B1010
+  Zuse binary
+      Example: &ZL0L0
+      Notes: L for one and 0 for zero, as Zuse wrote them (= 10)
+  real
+      Example: 1.5, .25, 3., 6.02e23
+      Notes: 64-bit IEEE
+  string
+      Example: "say ""hi"""
+      Notes: a doubled quote is a quote; no escapes
+  escaped string
+      Example: !"tab\there\n"
+      Notes: \n \r \t \a \b \f \v \e \0 \\ \" \' \xHH
+  plain string
+      Example: $"C:\temp"
+      Notes: never any escapes
+  boolean
+      Example: TRUE, FALSE
+  no object
+      Example: NOTHING
+
+`\e` (ESC, 27) is a kalkülBASIC addition for terminal control codes.
+
+# 2.4 Unicode spellings
+
+The mathematical symbols Zuse used can be typed directly. Each has an
+ASCII spelling, which is what the rest of this manual uses.
+
+  Symbol  Same as             Symbol  Same as
+  ------  ------------------  ------  -------
+  ⇒       =>                  ¬       NOT
+  →       ->                  ∧       AND
+  × ·     * (and x in sizes)  ∨       OR
+  ≠       <>                  ∈       IN
+  ≤       <=                  ∀       ALL
+  ≥       >=                  ∃       ANY
+  µ μ     MU
+@topic MANUAL-3
+@title 3. Types
+# 3. Types
+
+  INTEGER
+      Values: 64-bit signed
+      Notes: arithmetic is checked: overflow panics
+  REAL
+      Values: 64-bit floating point
+      Notes: DOUBLE is accepted as a synonym
+  BOOLEAN
+      Values: TRUE, FALSE
+  STRING
+      Values: text of any length
+      Notes: UTF-8; LEN, MID and INSTR count bytes, ULEN counts
+      characters
+  TBUF(n)
+      Values: text of at most n bytes
+      Notes: storing more panics
+  BIT
+      Values: 0 or 1
+      Notes: also written S0
+  BITS(n)
+      Values: n-bit unsigned word, 1 ≤ n ≤ 64
+      Notes: also written S1.n; arithmetic wraps
+  arrays
+      Values: see 4.2
+      Notes: values, copied on assignment
+  T types
+      Values: records
+      Notes: values, copied on assignment
+  C types
+      Values: heap objects
+      Notes: references; created with NEWL
+  R types
+      Values: resource handles
+      Notes: references; created by DIM
+  M types
+      Values: interfaces
+      Notes: references to any object that implements them
+  ENUM types
+      Values: named INTEGER constants
+
+# 3.1 Conversions
+
+A value converts silently when no information is lost or when wrapping
+is the point of the target type:
+
+  INTEGER, BITS
+      To: REAL
+      How: exactly (up to 2^53)
+  BITS
+      To: INTEGER
+      How: zero-extended
+  INTEGER, BITS(m)
+      To: BITS(n)
+      How: the low n bits are kept
+  BOOLEAN
+      To: BIT
+      How: TRUE is 1
+  BIT
+      To: BOOLEAN
+      How: 1 is TRUE
+  TBUF(n)
+      To: STRING
+      How: always
+  STRING
+      To: TBUF(n)
+      How: checked at run time; too long panics
+  C object
+      To: its base class or an interface it implements
+  NOTHING
+      To: any object type
+
+Everything else needs a function. In particular a REAL never becomes
+an INTEGER by itself: kbc rejects `DIM n AS INTEGER = 2.5` and asks for
+one of `INT` (round down), `FIX` (round toward zero) or `CINT` (round to
+nearest, halves away from zero). Numbers become text with `STR` or with
+`&`, and text becomes a number with `VAL`, `VALINT` or `PARSEINTL`.
+@topic MANUAL-4
+@title 4. Variables, constants and enumerations
+@keys DIM
+# 4. Variables, constants and enumerations
+
+# 4.1 DIM
+
+	DIM count AS INTEGER
+	DIM name AS STRING = "Zuse"
+	DIM a AS INTEGER, b AS REAL = 1.5
+	DIM AS INTEGER x, y, z            ' one type for all names
+	DIM title$, ratio#, total%        ' type from the suffix
+	DIM SHARED gScore AS INTEGER      ' top level only: visible in SUBs and FUNCTIONs
+
+A variable without an initial value starts at 0, `FALSE`, the empty
+string, `NOTHING` or a record of such values. `DIM` is a statement: it
+runs where it stands and resets the variable each time it runs, so a
+`DIM` inside a loop gives a fresh variable on every pass.
+
+Names declared in a routine belong to the whole routine (there is no
+block scope), and a name can be declared only once per routine.
+Variables of the main program are not visible inside routines unless
+declared `DIM SHARED`. Plans cannot see shared variables at all.
+
+A `FOR` loop variable that has not been declared is declared as an
+INTEGER (or by its suffix) automatically.
+
+# 4.2 Arrays
+
+Arrays are numbered from 0. There are two ways to give the size:
+
+	DIM squares(9) AS INTEGER         ' upper bound 9, so 10 elements
+	DIM grid(7, 7) AS BIT             ' 8 by 8
+	DIM row AS 10 × INTEGER           ' Zuse: 10 elements (also 10 x INTEGER or 10 * INTEGER)
+	DIM board AS 8 × 8 × BITS(4)      ' an 8 by 8 board of 4-bit values
+	DIM list() AS STRING              ' no elements yet; size it with REDIM
+
+Bounds in brackets may be any expression; sizes in the `m × T` form must
+be constants. Up to four dimensions are allowed. Arrays of narrow
+`BITS(n)` are packed: `BIT` and `BITS(1)` to `BITS(8)` take one byte per
+element.
+
+	REDIM list(99)                    ' new size, contents reset
+	REDIM PRESERVE list(199)          ' keep the old contents (one dimension only)
+
+`a(i)` reads or writes an element. An index outside the array panics.
+`N(a)` is the number of elements in the first dimension (Zuse's N),
+`UBOUND(a [, d])` the highest index of dimension d (default 1), and
+`LBOUND(a [, d])` is always 0.
+
+Arrays are values. `b = a` copies all of `a` into `b`, and changing `b`
+afterwards leaves `a` alone. Arrays passed to a `SUB` or `FUNCTION` are
+passed by reference; arrays passed to a `PLAN` are read-only.
+
+# 4.3 Z values
+
+In any routine or in the main program, a name of the form `Z` followed
+by digits (`Z0`, `Z12`) needs no `DIM`. Its first assignment declares it,
+with the type of the value assigned, as Zuse's intermediate values
+did:
+
+	V0 * 2 => Z0                      ' Z0 is now an INTEGER
+	Z1[:8.0] = 0                      ' an annotation can fix the type: Z1 is BITS(8)
+
+Reading a Z value before anything has been assigned to it is an error.
+
+# 4.4 Constants
+
+	CONST KMaxItems = 100
+	CONST KRatio AS REAL = 2
+	_LIT KAppName = "kalkülBASIC"
+
+Constant names start with `K` followed by a capital letter. Numbers and
+booleans are declared with `CONST`; strings with `_LIT`. Values must be
+computable when compiling: literals, other constants, and arithmetic,
+comparison and logic on them. Top-level constants are visible
+everywhere, including plans; constants declared inside a routine are
+local to it.
+
+kbc predefines the system error codes (`KErrNone` = 0 down to
+`KErrCommsBreak` = -48, see {RUNTIME.md|RUNTIME}), `KRequestPending`, the active
+object priorities `KPriorityIdle` (-100), `KPriorityLow` (-20),
+`KPriorityStandard` (0), `KPriorityUserInput` (10), `KPriorityHigh` (20),
+and `KMaxInteger`, `KMinInteger` and `KPi`.
+
+# 4.5 Enumerations
+
+	ENUM TColour
+	    ERed                          ' 0
+	    EGreen                        ' 1
+	    EBlue = 10
+	    EViolet                       ' 11
+	END ENUM
+
+	DIM c AS TColour = EGreen
+
+An enumeration is a T type, so its name starts with `T`; its members
+start with `E`. The members are INTEGER constants and the type behaves
+as INTEGER.
+@topic MANUAL-5
+@title 5. Expressions
+# 5. Expressions
+
+# 5.1 Precedence
+
+From loosest to tightest:
+
+  Level  Operators
+  -----  --------------------------------------------------
+  1      ORELSE
+  2      ANDALSO
+  3      OR XOR
+  4      AND
+  5      NOT (prefix)
+  6      = <> < > <= >= IN
+  7      SHL SHR
+  8      &
+  9      + -
+  10     MOD
+  11     \
+  12     * /
+  13     unary - +
+  14     ^ (right to left)
+  15     calls, indexing, .field, .n, {bits}, [:annotation]
+
+So `NOT a = b` means `NOT (a = b)`, and `-2 ^ 2` is -4.
+
+# 5.2 Arithmetic
+
+  - `+ - *` on INTEGERs give an INTEGER; overflow panics (`KB-ARITH 1`).
+  - If either side is REAL the result is REAL.
+  - If either side is `BITS(n)` and the other is an INTEGER or narrower
+    BITS, the result is `BITS(n)` and wraps around modulo 2^n.
+  - `/` always gives a REAL. `7 / 2` is 3.5. Dividing a REAL by zero gives
+    `inf` or `nan`, as IEEE arithmetic does.
+  - `\` is integer division, rounding toward zero; `MOD` is the remainder
+    with the sign of the left side. Both panic on a zero divisor
+    (`KB-ARITH 2`) and refuse REAL operands.
+  - `^` raises to a power and always gives a REAL.
+  - `SHL` and `SHR` shift; shifting by more than 63 places gives 0 (or -1
+    for `SHR` of a negative INTEGER, which shifts arithmetically).
+
+# 5.3 Text
+
+`&` joins two values into a string, converting numbers and booleans to
+text first: `"n = " & 42`. `+` joins two strings only. Strings compare
+byte by byte with the six comparison operators.
+
+# 5.4 Logic and bits
+
+`AND`, `OR`, `XOR` and `NOT` are logical on BOOLEANs and bitwise on INTEGERs
+and BITS. Both sides are always evaluated. `ANDALSO` and `ORELSE` evaluate
+the right side only when needed and work on conditions.
+
+A condition (`IF`, `WHILE`, `->`, `UNTIL` and so on) may be a BOOLEAN, or a
+number, which counts as true when it is not zero.
+
+Bit selection works on INTEGER and BITS values:
+
+	x{3}                  ' bit 3, a BIT
+	x{7..4}               ' bits 7 down to 4, a BITS(4); the bounds must be constants
+	5 => x{7..4}          ' assignment changes only those bits
+
+Bit 0 is the least significant. A bit number outside the value panics
+(`KB-BITS 1`).
+
+# 5.5 Quantifiers
+
+Zuse's list operators range over a one-dimensional array. The name
+before `IN` is bound to each element in turn, read-only, inside the
+condition.
+
+  ALL(x IN a : cond)
+      Zuse: ∀
+      Result: TRUE if cond holds for every element (TRUE for an empty
+      array)
+  ANY(x IN a : cond)
+      Zuse: ∃
+      Result: TRUE if cond holds for at least one
+  COUNT(x IN a : cond)
+      Result: how many elements satisfy cond
+  THE(x IN a : cond)
+      Zuse: ´
+      Result: the single matching element; panics if none (KB-PLAN 2)
+      or several (KB-PLAN 3) match
+  HAT(x IN a : cond)
+      Zuse: ˆ
+      Result: a new array of the matching elements, duplicates removed
+  HATHAT(x IN a : cond)
+      Zuse: ˆˆ
+      Result: a new array of the matching elements, in order,
+      duplicates kept
+  MU(x IN a : cond)
+      Zuse: µ
+      Result: see below
+  UM(x IN a : cond)
+      Zuse: λ
+      Result: MU, walking from the end
+
+`x IN a` on its own is membership: TRUE if some element equals x.
+
+`MU` belongs inside a `W` loop. Each time it is evaluated it moves on to
+the next element that satisfies the condition and yields it. When no
+element is left it ends the innermost `W` loop, as Zuse's µ delivered
+`Fin`. The position starts again each time the W loop is entered. `MU` and
+`UM` need an array variable of scalars or strings.
+
+	W
+	    MU(r IN readings : r > 10) => Z0
+	    PRINT Z0
+	END W
+
+`UM` is MU read backwards. Zuse used λ for this operator; the ASCII
+spelling avoids the word LAMBDA, which suggests something else to most
+programmers.
+
+# 5.6 Other expression forms
+
+  - `IIF(cond, a, b)` is `a` when cond holds, otherwise `b`. Only the chosen
+    side is evaluated.
+  - `NEWL CName(args)` and `NEWLC CName(args)` create objects (section
+    8.4).
+  - `THIS` is the current object inside a method. `BASE.Method(args)`
+    calls the parent class's version of a method.
+  - `rec.field`, `obj.iField`, `obj.Method(args)` select fields and call
+    methods.
+  - `.n` with a number selects a component by position, as Zuse's K row
+    did: `p.0` is the first field of a record, `a.3` is `a(3)`, and
+    `MinMax(x, y).1` is the second result of a plan.
+  - `expr[:spec]` asserts a type (section 11.2).
+@topic MANUAL-6
+@title 6. Statements
+@keys CASE|CONTINUE|EXIT|FIN|IF|INPUT|PRINT|SELECT
+# 6. Statements
+
+# 6.1 Assignment
+
+	x = 5                    ' BASIC: target on the left
+	LET x = 5                ' the same
+	x + 1 => x               ' Zuse: target on the right of the yields sign
+	x += 1                   ' also -= *= /= \= &=
+	MinMax(a, b) => (lo, hi) ' a plan's several results spread over several targets
+
+Strings, arrays and records are assigned by value. Objects (C, R and M
+types) are assigned by reference.
+
+# 6.2 Guarded statements
+
+`cond -> statement` runs the statement only when the condition holds. It
+is Zuse's conditional and the shortest form of IF:
+
+	x < 0 -> x = -x
+	count = 10 -> FIN
+
+Inside a plain `W` loop a guard that fires also keeps the loop going
+(section 6.6).
+
+# 6.3 IF
+
+	IF x > 0 THEN PRINT "positive"
+	IF x > 0 THEN PRINT "positive" ELSE PRINT "not positive"
+	IF x > 0 THEN y = 1 : z = 2 ELSE y = 0
+
+	IF x > 0 THEN
+	    ...
+	ELSEIF x < 0 THEN
+	    ...
+	ELSE
+	    ...
+	END IF                   ' ENDIF is accepted too
+
+# 6.4 SELECT CASE
+
+	SELECT CASE score
+	CASE 100
+	    PRINT "perfect"
+	CASE 90 TO 99, 85
+	    PRINT "very good"
+	CASE IS < 50
+	    PRINT "try again"
+	CASE ELSE
+	    PRINT "fine"
+	END SELECT
+
+The selector may be a number, a string or a boolean. It is evaluated
+once. The first matching case runs; there is no fall-through.
+
+# 6.5 Loops from BASIC
+
+	FOR i = 1 TO 10 STEP 2     ' STEP may be negative; the default is 1
+	    ...
+	NEXT [i]
+
+	WHILE cond
+	    ...
+	WEND                       ' or END WHILE, or ENDWHILE
+
+	DO [WHILE cond | UNTIL cond]
+	    ...
+	LOOP [WHILE cond | UNTIL cond]
+
+	REPEAT
+	    ...
+	UNTIL cond
+
+`FOR` evaluates its start, limit and step once. A `FOR` variable may be
+INTEGER or REAL. `DO ... LOOP` with no condition repeats until something
+leaves it.
+
+# 6.6 W loops (Wiederholungen)
+
+Zuse's repetition statements. Each is closed by `END W`.
+
+  W
+      Repeats: until a pass in which no guarded statement fired
+      Counter: none
+  W0(n)
+      Repeats: n times
+      Counter: none
+  W1(n)
+      Repeats: n times
+      Counter: i = 0, 1, ..., n-1
+  W2(n)
+      Repeats: n times
+      Counter: i = n-1, ..., 1, 0
+  W3(a, b)
+      Repeats: while i ≤ b
+      Counter: i = a, a+1, ...
+  W4(a, b)
+      Repeats: while i ≥ b
+      Counter: i = a, a-1, ...
+  W5(a, b)
+      Repeats: until i reaches b
+      Counter: i steps from a toward b, b itself excluded
+
+The counter is called `i` unless the loop names it: `W1(10) => k`. It is
+read-only. Inside nested counted loops the inner counter hides the
+outer one, so name them if both are needed.
+
+The plain `W` is the one to know. Its body is a set of guarded
+statements; the loop goes round as long as at least one guard fires,
+so a guarded `W` reads like a set of rewrite rules applied until none
+applies:
+
+	W
+	    Z0 > Z1 -> Z0 - Z1 => Z0
+	    Z1 > Z0 -> Z1 - Z0 => Z1
+	END W                       ' Euclid: stops when Z0 = Z1
+
+A guard inside a FOR, WHILE or DO loop nested in the W still counts
+for the W. A guard inside a nested W loop belongs to that loop instead
+(and a counted W loop ignores its guards). A plain `W` with no guard at
+all runs until `FIN`, `EXIT W`, a `MU` running out, `RETURN` or a leave. kbc
+rejects a plain W that has no guard and no way out.
+
+The sources do not agree on whether Zuse's W1(n) stopped at n or at
+n-1. kalkülBASIC counts n passes, 0 to n-1, as the reconstructions by
+Hovestar and Zaneham do.
+
+# 6.7 FIN, EXIT and CONTINUE
+
+  - `FIN` leaves the innermost loop of any kind, like Zuse's Fin. `FIN 2`
+    leaves two loops, `FIN 3` three. (The superscript form of Fin is not
+    documented in the sources consulted; the count is this
+    language's.)
+  - `EXIT FOR`, `EXIT DO`, `EXIT WHILE`, `EXIT REPEAT`, `EXIT W` leave the
+    innermost loop of that kind. `EXIT SUB`, `EXIT FUNCTION` and `EXIT PLAN`
+    return from the routine.
+  - `CONTINUE` starts the next pass of the innermost loop; `CONTINUE FOR`
+    (and so on) of the innermost loop of that kind.
+
+# 6.8 PRINT
+
+	PRINT "x = "; x          ' ; puts items side by side
+	PRINT 1, 2, 3            ' , moves to the next 14-column zone
+	PRINT "no newline";      ' a trailing ; or , keeps the line open
+	? "short form"
+
+Numbers are printed without a leading space in front of non-negative
+numbers. REALs use the shortest form that reads back to the same
+value, with at most 15 significant digits (`0.1 + 0.2` prints `0.3`).
+Booleans print as `true` and `false`. BITS values print in decimal; use
+`BIN`, `HEX` or `ZUSE` for other forms.
+
+# 6.9 INPUT
+
+	INPUT "Your name"; name$     ' prints "Your name? "
+	INPUT "Age: ", age           ' prints "Age: " (a comma means no question mark)
+	INPUT n                      ' prints "? "
+	INPUT a, b                   ' reads one line for each
+
+Each variable takes one line of input. A number that does not parse
+reads as
+  0. At the end of input the variable receives an empty string or 0.
+
+# 6.10 END
+
+`END` stops the program at once, with exit code 0, or with `END code`. The
+end-of-program object check (section 9.6) is skipped.
+@topic MANUAL-7
+@title 7. Routines: SUB, FUNCTION and PLAN
+@keys FUNCTION|PLAN|SUB
+# 7. Routines: SUB, FUNCTION and PLAN
+
+# 7.1 SUB and FUNCTION
+
+	SUB Greet(aName AS STRING, aTimes AS INTEGER)
+	    FOR k = 1 TO aTimes
+	        PRINT "hello, "; aName
+	    NEXT
+	END SUB
+
+	FUNCTION Area(aW AS REAL, aH AS REAL) AS REAL
+	    RETURN aW * aH
+	END FUNCTION
+
+`RETURN value` returns from a FUNCTION. Assigning to the function's own
+name sets the result without returning; falling off the end returns
+the result set so far. A FUNCTION may be called as a statement, which
+discards its result. A routine without arguments may be called without
+brackets, and a SUB may be called without brackets around its
+arguments: `Greet "Ada", 2`.
+
+Parameters are passed by value unless marked `BYREF`. A by-value
+parameter is a local copy the routine may change. Arrays are always
+passed by reference and declared with empty brackets (`a()`, `grid(,)` for
+two dimensions):
+
+	SUB Swap(BYREF aA AS INTEGER, BYREF aB AS INTEGER)
+	    DIM t AS INTEGER = aA
+	    aA = aB : aB = t
+	END SUB
+
+	SUB Fill(aList() AS INTEGER, aValue AS INTEGER)
+	    FOR k = 0 TO UBOUND(aList)
+	        aList(k) = aValue
+	    NEXT
+	END SUB
+
+SUBs and FUNCTIONs may call themselves.
+
+# 7.2 PLAN
+
+A plan is a calculation in Plankalkül's sense. Its header, Zuse's
+Randauszug, lists the input values and the results:
+
+	PLAN MinMax(V0 a AS INTEGER, V1 b AS INTEGER) => (R0 lo AS INTEGER, R1 hi AS INTEGER)
+	    a => lo
+	    b => hi
+	    a > b -> b => lo
+	    a > b -> a => hi
+	END PLAN
+
+  - The inputs are named `V0`, `V1`, ... in order, and the results `R0`, `R1`,
+    ... An alias may follow each slot name (`V0 a`); both names work.
+  - Inputs are read-only. kbc rejects any assignment to them.
+  - Every result must be assigned before the plan ends; if one is not,
+    the plan panics (`KB-PLAN 1`).
+  - A plan has no side effects. It cannot use shared variables, print,
+    read input, call SUBs, FUNCTIONs or methods, create or delete
+    objects, touch the cleanup stack, or use impure commands such as
+    `RND`, `TIMER` or files.
+  - Plans may call other plans, but not themselves, directly or
+    through other plans (Zuse's plans had no recursion).
+  - Plans may use TRAP and LEAVE. A plan that can leave is named with
+    an L like any other routine.
+  - Inputs and results are values: numbers, strings, BITS, records and
+    arrays, never objects. Array and record inputs are passed without
+    copying, which is safe because the plan cannot change them.
+
+A plan with one result is used like a function: `Max(a, b) + 1`. A plan
+with several results is spread with `=> (x, y)`, or one result is picked
+with `.n`: `MinMax(a, b).0`.
+
+The slot types may also be written in the linear form of the FU Berlin
+implementation (section 11.2):
+
+	PLAN Max(V0[:8.0], V1[:8.0]) => R0[:8.0]
+@topic MANUAL-8
+@title 8. User types: T, C, R and M
+# 8. User types: T, C, R and M
+
+The first letter of a type's name says what kind of type it is, and
+kbc enforces it: a type name must start with T, C, R or M followed by
+a capital letter.
+
+  T
+      Is: a value (record)
+      Created by: DIM
+      Copied: yes
+      Destroyed by: going out of use
+  C
+      Is: a heap object
+      Created by: NEWL / NEWLC
+      Copied: no, a reference
+      Destroyed by: DELETE
+  R
+      Is: a handle to a resource
+      Created by: DIM
+      Copied: no, a reference
+      Destroyed by: its Close() method
+  M
+      Is: an interface
+      Created by: (implemented by C and R types)
+
+# 8.1 T types
+
+	TYPE TPoint
+	    x AS REAL
+	    y AS REAL
+	    FUNCTION Length() AS REAL
+	        RETURN SQR(x * x + y * y)
+	    END FUNCTION
+	END TYPE
+
+	DIM p AS TPoint
+	p.x = 3 : p.y = 4
+	DIM q AS TPoint = p          ' an independent copy
+	PRINT p.Length()
+
+Fields may be numbers, strings, BITS, other T types and arrays
+(`iItems(9) AS INTEGER` or `items AS 10 × INTEGER`), never objects. T
+types have no destructor and no inheritance. Their methods work on the
+record they are called on and may change it.
+
+# 8.2 C types
+
+	TYPE CStack EXTENDS CBase
+	    iItems(15) AS INTEGER
+	    iTop AS INTEGER
+
+	    SUB ConstructL(aFirst AS INTEGER)
+	        PushL(aFirst)
+	    END SUB
+
+	    SUB PushL(aValue AS INTEGER)
+	        iTop > UBOUND(iItems) -> LEAVE KErrOverflow
+	        iItems(iTop) = aValue
+	        iTop += 1
+	    END SUB
+
+	    DESTRUCTOR
+	        PRINT "stack gone"
+	    END DESTRUCTOR
+	END TYPE
+
+  - Field names start with `i` and a capital letter.
+  - `EXTENDS` names one base class: another C type, `CBase` (the default)
+    or `CActive` (section 10). Fields and methods are inherited.
+  - A method with the same name as one in a base class overrides it,
+    and must have the same parameters and result type. All methods are
+    virtual.
+  - Inside a method, fields and other methods can be used without
+    `THIS.`. `THIS` is the object itself. `BASE.Method(...)` calls the base
+    class's version.
+  - `DESTRUCTOR ... END DESTRUCTOR` runs when the object is deleted,
+    followed by the destructors of its base classes. A destructor must
+    not leave.
+
+# 8.3 R types
+
+	TYPE RCounter
+	    iCount AS INTEGER
+	    SUB Add()
+	        iCount += 1
+	    END SUB
+	    SUB Close()
+	        PRINT "closed after "; iCount
+	    END SUB
+	END TYPE
+
+	DIM c AS RCounter            ' DIM creates the handle object
+	c.Add()
+	c.Close()
+
+An R type must define `SUB Close()` and has no destructor. Fields start
+with `i`. R types cannot use EXTENDS. They are not counted by the heap
+checks, and `DELETE` refuses them.
+
+# 8.4 Creating and deleting C objects
+
+Objects are made in two phases. `NEWL CName(args)` allocates the object
+with all fields empty, pushes it on the cleanup stack, calls its
+`ConstructL(args)` method if it has one (the arguments of NEWL are those
+of ConstructL), and pops it again. If ConstructL leaves, the object is
+destroyed by the cleanup stack and the leave goes on. `NEWLC` does the
+same but leaves the new object on the cleanup stack for the caller to
+pop.
+
+	DIM s AS CStack = NEWL CStack(1)
+	...
+	DELETE s
+
+`DELETE` runs the destructors and releases the fields. Using an object
+after it was deleted panics (`KB-CBASE 3`), deleting it twice panics
+(`KB-CBASE 5`), and using `NOTHING` as an object panics (`KB-CBASE 4`).
+`DELETE NOTHING` does nothing, as `delete` of a null pointer does in C++.
+
+Every C object must eventually be deleted. Objects still alive when
+the program ends make it panic with `ALLOC` (section 9.6).
+
+# 8.5 M types (interfaces)
+
+	TYPE MShape
+	    DECLARE FUNCTION Area() AS REAL
+	END TYPE
+
+	TYPE CSquare EXTENDS CBase IMPLEMENTS MShape
+	    iSide AS REAL
+	    FUNCTION Area() AS REAL
+	        RETURN iSide * iSide
+	    END FUNCTION
+	END TYPE
+
+	SUB Report(aShape AS MShape)
+	    PRINT aShape.Area()
+	END SUB
+
+An M type contains only `DECLARE SUB` and `DECLARE FUNCTION` lines. A C or
+R type that lists it after `IMPLEMENTS` must define every declared
+method with the same parameters and result. A variable or parameter of
+an M type holds any object that implements it.
+@topic MANUAL-9
+@title 9. Leaves, traps, the cleanup stack and panics
+@keys ASSERT|LEAVE|LEAVEIFERROR|PANIC|TRAP|TRAPD
+# 9. Leaves, traps, the cleanup stack and panics
+
+kalkülBASIC separates two kinds of failure:
+
+  - A leave is an expected failure caused by the world outside the
+    program: a missing file, a full buffer, bad input. It carries an
+    error code (by convention one of the negative `KErr...` values) and
+    unwinds to the nearest `TRAP`.
+  - A panic is a programming error: an index out of range, a TBUF that
+    overflows, a plan result never assigned. It stops the program with
+    a category and a reason number. It cannot be trapped.
+
+# 9.1 LEAVE and LEAVEIFERROR
+
+	LEAVE KErrNotFound
+	LEAVEIFERROR code        ' leaves with code if code is negative
+
+# 9.2 TRAP and TRAPD
+
+	TRAPD err                ' declares err AS INTEGER
+	    LoadSettingsL()
+	END TRAP
+	IF err <> KErrNone THEN PRINT "could not load: "; ERRTEXT(err)
+
+	TRAP err                 ' uses an existing INTEGER variable
+	    ...
+	END TRAP
+
+The variable is `KErrNone` (0) if the body ran to its end, or the leave
+code if something in it left. `RETURN`, `FIN`, `EXIT` and `CONTINUE` may jump
+out of a TRAP body.
+
+# 9.3 The L rule
+
+Any routine that can leave must have a name ending in `L` (or `LC`, see
+9.4). A routine can leave if, outside every TRAP in its body, it
+contains
+
+  - `LEAVE` or `LEAVEIFERROR`,
+  - `NEWL` or `NEWLC`,
+  - a command marked as leaving (`OPEN TO READ`, `MAKE MEMBLOCK`,
+    `PARSEINTL` and others, see {COMMANDS.md|COMMANDS}), or
+  - a call to a routine or method whose name ends in `L` or `LC`.
+
+kbc rejects a routine that can leave but is not named so, and names
+the first statement that can leave. It warns about a routine named
+with an L that cannot leave (except `ConstructL`, `RunL` and methods that
+override or implement a declared name). Destructors must not leave at
+all. Because the name carries the information, the check needs only
+one look at each routine.
+
+The main program may leave; a leave that reaches the top of the
+program stops it with exit code 2 and a message naming the error and
+the line.
+
+The upper-case L is what counts: `SUB Fill` and `SUB Install` do not end
+in L, `SUB CloseALL` does.
+
+# 9.4 The cleanup stack
+
+A leave unwinds routines without running their remaining code, so
+anything they created would be lost. The cleanup stack holds what must
+be cleaned up if a leave happens:
+
+  PUSHL obj
+      Effect: push a C object (deleted on cleanup) or an R handle
+      (closed on cleanup)
+  PUSHL FILE n
+      Effect: push an open file (closed on cleanup)
+  PUSHL MEMBLOCK n
+      Effect: push a memblock (deleted on cleanup)
+  POP [n]
+      Effect: remove the top n items (default 1) without cleaning them
+      up
+  POPANDDESTROY [n]
+      Effect: remove the top n items and clean them up
+
+When a leave reaches a TRAP, every item pushed since that TRAP began
+is cleaned up, newest first. Strings and references held only in local
+variables are not cleaned up; push what must be destroyed.
+
+kbc checks the stack's balance at run time. A routine must return with
+the stack as deep as it found it, and a TRAP body must end that way
+too; otherwise the program panics (`KB-CBASE 2`). The exception is a
+FUNCTION whose name ends in `LC`: it must return an object, and that
+object must be on top of the stack, one item deeper than on entry
+(`KB-CBASE 6`).
+
+	FUNCTION LoadLC(aPath AS STRING) AS CDocument
+	    DIM d AS CDocument = NEWLC CDocument()
+	    d.ReadL(aPath)              ' if this leaves, d is destroyed
+	    RETURN d                    ' d stays on the cleanup stack
+	END FUNCTION
+
+	DIM doc AS CDocument = LoadLC("notes.txt")
+	doc.Show()
+	POPANDDESTROY                   ' doc is deleted here
+
+# 9.5 PANIC and ASSERT
+
+	PANIC "MYAPP", 3                       ' category and reason
+	ASSERT count >= 0                      ' panics KB-ASSERT with the line number
+	ASSERT count >= 0, "MYAPP", 4          ' panics with your own category
+
+Messages from the runtime and the full list of panic categories are in
+{RUNTIME.md|RUNTIME}.
+
+# 9.6 Heap checks
+
+kalkülBASIC counts the C objects alive (active objects included), so a
+program can check that a piece of code leaves nothing behind:
+
+	HEAP MARK
+	RunTheTestL()
+	HEAP MARKEND          ' panics ALLOC n if n objects made since HEAP MARK are still alive
+	HEAP MARKEND 1        ' expect exactly one survivor
+
+Marks nest. In addition, a program that reaches its last line with C
+objects still alive panics with `ALLOC` and the number of objects.
+@topic MANUAL-10
+@title 10. Active objects and the scheduler
+# 10. Active objects and the scheduler
+
+An active object handles events without blocking and without threads.
+It issues a request, marks itself active, and returns; when the
+request completes, the scheduler calls its `RunL`. All active objects
+share one thread and run one at a time, highest priority first.
+
+	TYPE CBlinker EXTENDS CActive(KPriorityStandard)
+	    iTimes AS INTEGER
+	    SUB Start()
+	        After(500)               ' ask for a timer event in 500 ms
+	        SetActive()              ' and say that a request is outstanding
+	    END SUB
+	    SUB RunL()
+	        iTimes += 1
+	        PRINT "blink "; iTimes; ", status "; iStatus
+	        IF iTimes < 5 THEN Start() ELSE SCHEDULER STOP
+	    END SUB
+	    SUB DoCancel()
+	    END SUB
+	    DESTRUCTOR
+	        Cancel()
+	    END DESTRUCTOR
+	END TYPE
+
+	DIM b AS CBlinker = NEWL CBlinker()
+	b.Start()
+	SCHEDULER START                  ' runs until SCHEDULER STOP
+	DELETE b
+
+A class that extends `CActive` (directly or through another class) must
+define `SUB RunL()` and `SUB DoCancel()`, and may define `FUNCTION
+RunError(aError AS INTEGER) AS INTEGER`. The priority goes in brackets
+after CActive and is inherited by subclasses. Objects join the
+scheduler when they are created.
+
+Methods every active object has:
+
+  After(ms)
+      Does: request a timer completion after ms milliseconds
+  RequestKey()
+      Does: request the next key press; iStatus receives its code
+  Complete(code)
+      Does: complete the request at once with code
+  SetActive()
+      Does: mark a request as outstanding; panics if already active
+  Cancel()
+      Does: if active, call DoCancel, set iStatus to KErrCancel and
+      stop being active
+  IsActive()
+      Does: TRUE while a request is outstanding
+  iStatus
+      Does: the request status: KRequestPending while waiting, then
+      the completion code
+
+A request may be outstanding only once at a time (`KB-SCHED 7`).
+
+`SCHEDULER START` runs the event loop until `SCHEDULER STOP` is executed
+by some RunL. Starts may nest. If a RunL leaves, the scheduler calls
+RunError with the leave code; if RunError returns `KErrNone` the
+scheduler carries on, otherwise (or if there is no RunError) the
+program panics (`KB-SCHED 2`).
+
+Mistakes the scheduler catches:
+
+  - Stray signal (`KB-SCHED 1`): a request completed for an object that
+    never called `SetActive()`. This is the commonest mistake with
+    active objects.
+  - Waiting forever (`KB-SCHED 3`): no request is outstanding, so
+    nothing could ever happen; or an object called SetActive() without
+    issuing a request. Rather than hang, the program stops and says
+    why.
+  - Deleting an active object (`KB-SCHED 4`) while a request is
+    outstanding. Call `Cancel()` in its destructor.
+@topic MANUAL-11
+@title 11. Zuse's notation: ZUSE blocks and annotations
+# 11. Zuse's notation: ZUSE blocks and annotations
+
+# 11.1 ZUSE blocks
+
+Plankalkül was written in two dimensions. The top line holds the
+expression; under each variable letter, the V row gives its number,
+the K row its component index and the S row its structure (type). A
+ZUSE block accepts that layout:
+
+	PLAN Max(V0[:8.0], V1[:8.0]) => R0[:8.0]
+	    ZUSE
+	       | V => R
+	     V | 0    0
+	     S | 1.8  1.8
+	       | R < V -> V => R
+	     V | 0   1    1    0
+	     S | 1.8 1.8  1.8  1.8
+	    END ZUSE
+	END PLAN
+
+Rules:
+
+  - `ZUSE` and `END ZUSE` stand on lines of their own.
+  - Each row has a label, a `|`, and its content. An empty label marks
+    an expression row; `V`, `K` and `S` rows belong to the expression row
+    above them (`A`, Zuse's earlier name for the S row, is accepted
+    too).
+  - In the expression row, the single capital letters `V`, `Z` and `R` are
+    variables. The V-row entry that covers the letter's column gives
+    its number. A missing number is an error that names the column.
+  - A K-row entry adds a component: a number becomes `.n`, a name
+    becomes `(name)`, and dotted entries such as `0.i` combine both
+    (`.0(i)`).
+  - An S-row entry adds a type annotation: `0` is a bit, `1.n` is Zuse's
+    S1.n (n bits), `m×1.n` an array of m such values; `i`, `r`, `b` and `s` mean
+    INTEGER, REAL, BOOLEAN and STRING.
+  - Columns are counted in characters, so the rows must be aligned
+    with spaces. Tabs are refused.
+
+Each expression row becomes one ordinary statement, on the line of the
+expression row, so error messages point into the block. `kbc -zeilen
+file.kb` prints the program with every ZUSE block expanded.
+
+Zuse's constants (C) are not supported in ZUSE blocks; use K
+constants.
+
+# 11.2 Annotations
+
+`name[:spec]` states a type in the linear form used by Rojas and his
+colleagues in their 2000 implementation. The spec is one of:
+
+  0
+      Type: BIT
+  n.0
+      Type: BITS(n); 1.0 is a single bit
+  m×n.0 (or mxn.0)
+      Type: an array of m BITS(n)
+  i, r, b, s
+      Type: INTEGER, REAL, BOOLEAN, STRING (kalkülBASIC additions)
+
+On the first assignment to a Z value the annotation declares its type.
+On plan slots without `AS` it gives their type. Everywhere else kbc
+checks that the value really has that type and reports a mismatch.
+@topic MANUAL-12
+@title 12. The command set
+# 12. The command set
+
+Command names may be several words long (`WRITE MEMBLOCK BYTE`),
+statement commands take their arguments without brackets, and
+functions take them in brackets, even when there are none (`TIMER()`,
+`SCREEN WIDTH()`). kbc reads the longest run of words that names a
+command. The one-word statement commands (`CLS`, `INK`, `TEXT`, `SYNC`, `WAIT`,
+`SLEEP`, `RANDOMIZE`) are recognised only at the start of a statement, so
+the same words remain usable as variable names. String functions may
+be written with or without `$`: `INKEY()` and `INKEY$()` are the same.
+
+The categories are strings, numbers, the console and SYNC frame
+buffer, files, memblocks and runtime control. Every command, with its
+parameters, result and whether it can leave, is listed in {COMMANDS.md|COMMANDS}.
+@topic MANUAL-13
+@title 13. The preprocessor
+# 13. The preprocessor
+
+Lines starting with `#` are directives:
+
+  #INCLUDE "file.kb"
+      Effect: include a file, found relative to the including file,
+      then in -i directories
+  #INCLUDE ONCE "file.kb"
+      Effect: include it only the first time
+  #DEFINE NAME
+      Effect: define a symbol (symbols have no values)
+  #UNDEF NAME
+      Effect: forget it
+  #IFDEF NAME / #IFNDEF NAME
+      Effect: compile the following lines only if NAME is (not)
+      defined
+  #ELSE, #ENDIF
+  #ERROR text
+      Effect: stop compiling with that message
+
+Predefined symbols: `__KB__`, `__KALKULBASIC__`, `__KB_WINDOWS__` or
+`__KB_UNIX__`, and one of `__KB_LINUX__`, `__KB_MACOS__`, `__KB_BSD__`. They
+describe the target, not the machine kbc runs on. `PLATFORM()` returns
+the same information at run time: "linux", "windows", "macos", "bsd".
+@topic MANUAL-14
+@title 14. Using kbc
+# 14. Using kbc
+
+	kbc hello.kb                 builds hello (hello.exe on Windows)
+	kbc -run hello.kb -- a b     builds in a temporary directory, runs with arguments a b
+	kbc -check hello.kb          checks only; no C compiler needed
+	kbc -x tool hello.kb         names the executable
+	kbc -target win64 hello.kb   cross-builds hello.exe with MinGW-w64
+	kbc -emit-c hello.c hello.kb writes the generated C
+	kbc -zeilen hello.kb         shows ZUSE blocks in linear form
+	kbc -keywords                prints the keyword list for editors
+	kbc -help                    lists every option
+
+kbc needs a C99 compiler. It uses `-cc` if given, then the `KB_CC`
+environment variable, then the first of `cc`, `gcc`, `clang` and `tcc` it
+finds. For `-target win64` and `win32` on a non-Windows machine it looks
+for `x86_64-w64-mingw32-gcc` and `i686-w64-mingw32-gcc`. The runtime
+library is built into kbc and compiled together with each program, so
+nothing else has to be installed.
+
+Diagnostics have the form `file.kb(12) error: message`, which editors
+can parse. The exit code of kbc is 0 on success and 1 on errors. With
+`-run`, it is the program's own exit code.
+
+Programs exit with 0 normally, 2 after a leave nobody trapped, 3 after
+a panic, and with the given code after `END code`.
+@topic MANUAL-15
+@title 15. The rules kbc enforces
+# 15. The rules kbc enforces
+
+Checked when compiling:
+
+  Type names start with T, C, R or M and a capital letter
+      Section: 8
+  ENUM names start with T; enumerators with E
+      Section: 8
+  Constants start with K; string constants use _LIT
+      Section: 4
+  Fields of C and R types start with i
+      Section: 8
+  A routine that can leave ends in L; one ending in LC returns an object
+      Section: 9
+  Destructors do not leave
+      Section: 8
+  T types have no destructor and hold no objects
+      Section: 8
+  R types define Close() and have no destructor
+      Section: 8
+  M types only declare methods
+      Section: 8
+  Active objects define RunL and DoCancel
+      Section: 10
+  Overrides keep the signature
+      Section: 8
+  Plan inputs are V0, V1, ... and read-only; results are R0, R1, ...
+      Section: 7
+  Plans have no side effects and no recursion
+      Section: 7
+  A plain W loop must be able to end
+      Section: 6
+  MU and UM appear only inside W loops
+      Section: 6
+  A REAL does not become an INTEGER without INT, FIX or CINT
+      Section: 3
+  BYREF arguments are variables; V values are never passed BYREF
+      Section: 7
+
+Checked while the program runs: array indexes, integer overflow,
+division by zero, TBUF lengths, bit ranges, plan results, THE, cleanup
+stack balance, LC results, deleted and NOTHING objects, leaked
+objects, file and memblock numbers, and the scheduler mistakes of
+section 10.
+@topic MANUAL
+@title kalkülBASIC Language Manual
+@keys MANUAL
+# kalkülBASIC Language Manual
+
+Copyright (c) 2026 vanishingcrystals
+
+kalkülBASIC is a compiled BASIC. Next to the usual statements it has
+multi-word commands, plans, bit types and loop forms taken from Konrad
+Zuse's Plankalkül, and errors that leave and unwind through a cleanup
+stack. `kbc` translates a program to C and builds a native executable
+with the C compiler you already have.
+
+This manual describes the language as kbc 0.1 accepts it. Where a
+sentence says "kbc rejects", the compiler reports an error and builds
+nothing. Where it says "panics", the program stops at run time with a
+message.
+
+Contents
+
+  1. Programs and source files
+  2. Lexical structure
+  3. Types
+  4. Variables, constants and enumerations
+  5. Expressions
+  6. Statements
+  7. Routines: SUB, FUNCTION and PLAN
+  8. User types: T, C, R and M
+  9. Leaves, traps, the cleanup stack and panics
+  10. Active objects and the scheduler
+  11. Zuse's notation: ZUSE blocks and annotations
+  12. The command set
+  13. The preprocessor
+  14. Using kbc
+  15. The rules kbc enforces
+
+---
+
+  {1. Programs and source files|MANUAL-1}
+  {2. Lexical structure|MANUAL-2}
+  {3. Types|MANUAL-3}
+  {4. Variables, constants and enumerations|MANUAL-4}
+  {5. Expressions|MANUAL-5}
+  {6. Statements|MANUAL-6}
+  {7. Routines: SUB, FUNCTION and PLAN|MANUAL-7}
+  {8. User types: T, C, R and M|MANUAL-8}
+  {9. Leaves, traps, the cleanup stack and panics|MANUAL-9}
+  {10. Active objects and the scheduler|MANUAL-10}
+  {11. Zuse's notation: ZUSE blocks and annotations|MANUAL-11}
+  {12. The command set|MANUAL-12}
+  {13. The preprocessor|MANUAL-13}
+  {14. Using kbc|MANUAL-14}
+  {15. The rules kbc enforces|MANUAL-15}
+@topic RUNTIME-EXIT-CODES
+@title Exit codes
+# Exit codes
+
+  Code  Meaning
+  ----  -----------------------------------------------------
+  0     the program ran to its end, or executed END
+  n     END n
+  2     a leave reached the top of the program without a TRAP
+  3     a panic
+@topic RUNTIME-MESSAGES
+@title Messages
+# Messages
+
+A panic prints its category, its reason number and, for panics raised
+by the runtime, a short explanation, followed by the source line of
+the statement that was running:
+
+	Panic KB-ARRAY 1: index 10 outside 0..9
+	  at game.kb line 42
+
+An untrapped leave prints the error code and the line of the LEAVE (or
+of the statement whose command left):
+
+	Leave KErrNotFound (-1) was not trapped
+	  at notes.kb line 7
+
+Both go to standard error, after the terminal has been put back in
+order (colours reset, cursor shown, keyboard mode restored). Programs
+built with `kbc -nolines` do not track lines and leave out the second
+line.
+@topic RUNTIME-PANIC-CATEGORIES
+@title Panic categories
+@keys PANICS
+# Panic categories
+
+Panics raised with `PANIC` and `ASSERT` use the category and reason the
+program gives. `ASSERT` without a category uses `KB-ASSERT`, with the line
+number as the reason. The runtime's own panics are:
+
+  KB-ARITH
+      Reason: 1
+      Cause: INTEGER overflow in + - *, unary minus, or ABS
+
+      Reason: 2
+      Cause: INTEGER division or MOD by zero
+
+      Reason: 3
+      Cause: INT, FIX or CINT of a REAL too large for an INTEGER
+
+      Reason: 4
+      Cause: SQR of a negative number, LOG of zero or less
+  KB-ARRAY
+      Reason: 1
+      Cause: index outside the array
+
+      Reason: 2
+      Cause: negative array size
+
+      Reason: 3
+      Cause: REDIM PRESERVE on more than one dimension
+
+      Reason: 4
+      Cause: using an array that has no elements yet (DIM a() before
+      REDIM)
+
+      Reason: 5
+      Cause: wrong number of indexes for the array
+
+      Reason: 6
+      Cause: UBOUND of a dimension the array does not have
+  KB-BITS
+      Reason: 1
+      Cause: bit selection outside the value
+  KB-DESC
+      Reason: 1
+      Cause: text longer than a TBUF(n) can hold; the message is "max
+      length (n) exceeded (m)"
+  KB-CBASE
+      Reason: 1
+      Cause: POP or POPANDDESTROY with nothing pushed since the
+      enclosing TRAP
+
+      Reason: 2
+      Cause: a routine or TRAP body ended with the cleanup stack
+      deeper or shallower than it started
+
+      Reason: 3
+      Cause: an object used after DELETE
+
+      Reason: 4
+      Cause: NOTHING used as an object
+
+      Reason: 5
+      Cause: an object deleted twice
+
+      Reason: 6
+      Cause: an LC function returned without its result on top of the
+      cleanup stack
+
+      Reason: 7
+      Cause: an object has no method of that name (an interface call
+      on the wrong object)
+
+      Reason: 9
+      Cause: HEAP MARK nested more than 64 deep, or HEAP MARKEND
+      without HEAP MARK
+  KB-PLAN
+      Reason: 1
+      Cause: a plan ended without assigning one of its results
+
+      Reason: 2
+      Cause: THE found no matching element
+
+      Reason: 3
+      Cause: THE found more than one matching element
+  KB-SCHED
+      Reason: 1
+      Cause: stray signal: a request completed for an object that is
+      not active
+
+      Reason: 2
+      Cause: RunL left and RunError did not return KErrNone (or there
+      is no RunError)
+
+      Reason: 3
+      Cause: the scheduler has nothing to wait for
+
+      Reason: 4
+      Cause: an active object was deleted while active
+
+      Reason: 5
+      Cause: SetActive() on an object that is already active
+
+      Reason: 6
+      Cause: an active object method used on an object that is not one
+
+      Reason: 7
+      Cause: a request issued while another is outstanding
+
+      Reason: 8
+      Cause: SCHEDULER START nested more than 31 deep
+
+      Reason: 9
+      Cause: SCHEDULER STOP while no scheduler is running
+  KB-FILE
+      Reason: 1
+      Cause: file number not open
+
+      Reason: 2
+      Cause: file number outside 1 to 64
+
+      Reason: 3
+      Cause: READ STRING on a file open for writing, or WRITE STRING
+      on one open for reading
+  KB-MEM
+      Reason: 1
+      Cause: memblock does not exist
+
+      Reason: 2
+      Cause: position outside the memblock
+
+      Reason: 3
+      Cause: memblock number outside 1 to 1024
+
+      Reason: 4
+      Cause: bit width outside 1 to 64
+
+      Reason: 9
+      Cause: out of memory (for strings, arrays and objects)
+  KB-ARG
+      Reason: 1
+      Cause: CHR of a value that is not a character
+
+      Reason: 2
+      Cause: RND with a negative range
+  ALLOC
+      Reason: n
+      Cause: n C objects left alive: at HEAP MARKEND, or when the
+      program ended
+@topic RUNTIME-SYSTEM-ERROR-CODES
+@title System error codes
+@keys KERR|ERRORS
+# System error codes
+
+The leave codes below are the system-wide error codes. All are
+predefined constants, and `ERRTEXT` returns their names. A program may
+leave with any other number too.
+
+  Code  Name                      Code  Name
+  ----  ------------------------  ----  -------------------------
+  0     KErrNone                  -25   KErrEof
+  -1    KErrNotFound              -26   KErrDiskFull
+  -2    KErrGeneral               -27   KErrBadDriver
+  -3    KErrCancel                -28   KErrBadName
+  -4    KErrNoMemory              -29   KErrCommsLineFail
+  -5    KErrNotSupported          -30   KErrCommsFrame
+  -6    KErrArgument              -31   KErrCommsOverrun
+  -7    KErrTotalLossOfPrecision  -32   KErrCommsParity
+  -8    KErrBadHandle             -33   KErrTimedOut
+  -9    KErrOverflow              -34   KErrCouldNotConnect
+  -10   KErrUnderflow             -35   KErrCouldNotDisconnect
+  -11   KErrAlreadyExists         -36   KErrDisconnected
+  -12   KErrPathNotFound          -37   KErrBadLibraryEntryPoint
+  -13   KErrDied                  -38   KErrBadDescriptor
+  -14   KErrInUse                 -39   KErrAbort
+  -15   KErrServerTerminated      -40   KErrTooBig
+  -16   KErrServerBusy            -41   KErrDivideByZero
+  -17   KErrCompletion            -42   KErrBadPower
+  -18   KErrNotReady              -43   KErrDirFull
+  -19   KErrUnknown               -44   KErrHardwareNotAvailable
+  -20   KErrCorrupt               -45   KErrSessionClosed
+  -21   KErrAccessDenied          -46   KErrPermissionDenied
+  -22   KErrLocked                -47   KErrExtensionNotSupported
+  -23   KErrWrite                 -48   KErrCommsBreak
+  -24   KErrDisMounted
+
+`KRequestPending` (-2147483647) is the value of `iStatus` while a request
+is outstanding.
+
+The runtime itself leaves with these codes:
+
+  KErrNotFound
+      When: opening or deleting a file that does not exist
+  KErrAccessDenied
+      When: the system refuses access to a file
+  KErrAlreadyExists
+      When: OPEN TO WRITE on an existing file; MAKE MEMBLOCK on a
+      number in use
+  KErrInUse
+      When: opening a file number that is already open
+  KErrDiskFull
+      When: no space when opening a file
+  KErrEof
+      When: READ STRING with nothing left to read
+  KErrWrite
+      When: WRITE STRING failed
+  KErrArgument
+      When: PARSEINTL or PARSEREALL of text that is not a number; MAKE
+      MEMBLOCK with a size below 1
+  KErrOverflow
+      When: PARSEINTL of a number too big for an INTEGER
+  KErrNoMemory
+      When: MAKE MEMBLOCK could not get the memory
+  KErrGeneral
+      When: any other file error
+@topic RUNTIME-MEMORY
+@title Memory
+# Memory
+
+Strings, arrays and objects live on the heap and are reference
+counted, which the program never sees: there is nothing to free by
+hand except C objects.
+
+  - Strings cannot be changed in place; every operation makes a new
+    string.
+  - Arrays and records behave as values. Assignment copies them,
+    including the strings and arrays inside them.
+  - C objects must be deleted with DELETE. A deleted object leaves a
+    small marker behind until the last reference to it is gone, which
+    is how the use of a deleted object is detected. Objects that are
+    never deleted are counted and reported (ALLOC).
+  - R handles go away with their last reference; Close() is where they
+    release whatever they stand for.
+
+Temporary values made while evaluating a statement are released at the
+end of the statement. A leave releases the temporaries of the
+statements it interrupts and cleans up the cleanup stack down to the
+TRAP. It does not run the rest of the unwound routines, so strings and
+references held only in their local variables are not given back; the
+amount is small and bounded by the number of leaves, but a program
+that leaves millions of times in a loop will grow.
+@topic RUNTIME-TEXT-INPUT-AND-OUTPUT
+@title Text input and output
+# Text input and output
+
+Output is buffered and flushed before the program waits for input,
+sleeps, waits for a key or ends. `PRINT` writes UTF-8 as it is. On
+Windows the program sets the console to UTF-8 and switches on its
+terminal escape codes, which the colour and cursor commands use.
+
+`INPUT` reads a whole line for each variable. Keyboard commands (`INKEY`,
+`WAIT KEY`, `RequestKey`) put the terminal into a mode without line
+editing or echo while the program runs, and restore it at the end,
+even after a panic. When standard input is not a terminal they read
+from it as it is.
+@topic RUNTIME-THE-RANDOM-NUMBER-GENERATOR
+@title The random number generator
+# The random number generator
+
+`RND` uses xorshift64*, so the same seed gives the same numbers on every
+platform and with every C compiler. Without `RANDOMIZE` the seed is
+fixed.
+@topic RUNTIME
+@title kalkülBASIC Runtime Notes
+@keys RUNTIME
+# kalkülBASIC Runtime Notes
+
+What a compiled program does when it runs: how it stops, what its
+messages mean, which error codes exist, and how memory is handled. The
+runtime is `src/kbrt/kbrt.c`; kbc compiles it into every program.
+
+  {Exit codes|RUNTIME-EXIT-CODES}
+  {Messages|RUNTIME-MESSAGES}
+  {Panic categories|RUNTIME-PANIC-CATEGORIES}
+  {System error codes|RUNTIME-SYSTEM-ERROR-CODES}
+  {Memory|RUNTIME-MEMORY}
+  {Text input and output|RUNTIME-TEXT-INPUT-AND-OUTPUT}
+  {The random number generator|RUNTIME-THE-RANDOM-NUMBER-GENERATOR}
+@topic PLANKTON-HELP
+@title Using Plankton
+@keys PLANKTON
+# Using Plankton
+
+Plankton is an editor, a build tool and a debugger for kalkülBASIC
+programs. Everything it needs comes with it: the kbc compiler, the
+Tiny C Compiler, GDB and the Zelle class library. It does not use any
+compiler or tool already installed on the machine, unless you ask a
+project to build with GCC.
+
+The screen, from the top:
+
+  title pane      the program, the open file and the build
+                  configuration
+  document tabs   one tab for each open file, at most eight
+  menu bar        F10 or Alt+letter
+  toolbar         the commands used most; hold the mouse over a button
+                  to see what it does on the status line
+  edit window     the current file
+  project window  the project's files, or the outline of the file
+  message window  compiler messages, the build log, the debugger and GDB
+  status line     hints, code tips, line and column
+  key line        Options on the left, Exit or Back on the right
+
+F6 moves between the edit, project and message windows. F5 zooms the
+edit window to the whole screen and back.
+
+To start, press F3 and open one of the programs in the examples
+folder, then press Ctrl+F9. Plankton builds the program and runs it in
+a console window of its own.
+
+More:
+  {Keys|PLANKTON-KEYS}
+  {Editing|PLANKTON-EDITOR}
+  {Files and projects|PLANKTON-PROJECTS}
+  {Building|PLANKTON-BUILD}
+  {Running a program|PLANKTON-RUN}
+  {Debugging|PLANKTON-DEBUG}
+  {Dialog boxes|PLANKTON-DIALOGS}
+  {Settings|PLANKTON-SETTINGS}
+  {What is installed where|PLANKTON-FILES}
+
+@topic PLANKTON-KEYS
+@title Keys
+@keys KEYS|SHORTCUTS
+# Keys
+
+Files
+  F2              save
+  F3              open
+  Alt+F3          close
+  Ctrl+N          new file
+  Ctrl+Shift+N    new project
+  Ctrl+Shift+O    open project
+  Ctrl+Shift+S    save all
+  Alt+X           exit
+
+Editing
+  Alt+Backspace   undo
+  Ctrl+Y          redo
+  Shift+Del       cut
+  Ctrl+Ins        copy
+  Shift+Ins       paste
+  Ctrl+Del        delete the selection
+  Ctrl+A          select all
+  Tab, Shift+Tab  indent or outdent the selected lines
+  Ctrl+K          comment or uncomment the selected lines
+  Ctrl+D          duplicate the line
+  Ctrl+Shift+L    delete the line
+  Ctrl+Space      complete the word
+  Ctrl+Shift+Space  show the code tip again
+  Ins             insert or overwrite
+
+The usual Ctrl+Z, Ctrl+X, Ctrl+C and Ctrl+V work as well.
+
+Searching
+  Ctrl+F          find
+  Ctrl+R          replace
+  Ctrl+L          search again
+  Ctrl+Shift+F    find in files
+  Ctrl+G          go to line
+  F12             go to the declaration of the word under the caret
+  Ctrl+Enter      open the file named in an #INCLUDE line
+  Ctrl+B          set or clear a bookmark
+  Shift+F2        next bookmark
+  Alt+F7, Alt+F8  previous and next error
+
+Building and running
+  Alt+F9          check the program without building it
+  F9              make (build what has changed)
+  Shift+F9        build everything
+  Ctrl+F9         run, or carry on after a breakpoint
+  Ctrl+F2         stop the program or the debugger
+
+Debugging
+  F11             start debugging
+  F4              run to the line with the caret
+  F7              trace into
+  F8              step over
+  Shift+F8        step out
+  Ctrl+F8         set or clear a breakpoint
+  Ctrl+F7         add a watch
+  Ctrl+F4         evaluate an expression
+  Ctrl+F3         call stack
+  Ctrl+Break      pause the program
+
+Windows
+  F5              zoom
+  F6              next window
+  Ctrl+Tab        next document
+  Ctrl+Shift+Tab  previous document
+  Alt+1 .. Alt+8  document 1 to 8
+  F10             menu
+  Right button    the Options pop-up
+
+Help
+  F1              help on the word under the caret, or on the window
+  Shift+F1        index
+  Alt+F1          back to the previous topic
+  Ctrl+F1         topic search
+
+@topic PLANKTON-EDITOR
+@title Editing
+@keys EDITOR|EDITING
+# Editing
+
+The caret is an underline in insert mode and a block in overwrite
+mode. Ins switches between them.
+
+Files are kept as UTF-8. A file with Windows line ends is saved with
+Windows line ends, and one with Unix line ends keeps those. Tabs in a
+file are turned into four spaces when it is opened.
+
+# Indenting
+
+Enter keeps the indent of the line above. After a line that opens a
+block (SUB, FUNCTION, PLAN, TYPE, IF ... THEN, FOR, WHILE, DO, W, TRAP
+and so on) the new line is indented one step more, and a line that
+closes one (END SUB, NEXT, WEND, LOOP, END W ...) moves back when you
+type it. Both can be turned off in {Environment
+options|PLANKTON-DIALOGS}.
+
+# Completion and code tips
+
+After three letters of a name Plankton offers to complete it from the
+keywords, the commands, and the names declared in the open files and
+the project. Up and Down choose, Enter or Tab takes the word, Esc
+closes the list. Ctrl+Space opens the list at any time. Commands of
+several words, such as `WRITE MEMBLOCK BYTE`, are completed as a whole.
+
+When you type the bracket or the space after a command or a function,
+its parameters appear under the line and on the status line, with the
+one you are typing in bold. They stay on the status line until the
+statement is finished.
+
+# Bookmarks and breakpoints
+
+Ctrl+B marks a line; Shift+F2 goes to the next mark. Bookmarks and
+breakpoints are remembered with the file.
+
+# Eight documents
+
+At most eight files can be open at once. Close one (Alt+F3) to open
+another.
+
+@topic PLANKTON-PROJECTS
+@title Files and projects
+@keys PROJECT|PROJECTS|KBP
+# Files and projects
+
+A single .kb file can be built and run without a project. Its objects
+go in a temporary folder and the program is built next to the source
+file.
+
+A project is a .kbp file in the folder of the program. Make one with
+File, New project (Ctrl+Shift+N); Plankton writes the project file and
+a first source file from the template you choose.
+
+A project file is plain text, one setting a line:
+
+	// Hello.kbp
+	PROJECT       Hello
+	TARGET        hello.exe
+
+	SOURCEPATH    .
+	SOURCE        hello.kb
+	SOURCE        util.kb
+
+	USERINCLUDE   inc
+	MACRO         TRACE
+
+	COMPILER      TCC
+	OPTIMISE      2
+	CONFIG        Debug
+	OPTION        MODULES ON
+	OPTION        CHECKONSAVE ON
+	ARGS          -v notes.txt
+
+The first SOURCE is the main program. The other files are #INCLUDEd by
+it; listing them in the project puts them in the project window and in
+Find in files. USERINCLUDE folders are searched for #INCLUDE files,
+and each MACRO is defined for #IFDEF, as `kbc -d` would. Lines Plankton
+does not know are kept and written back unchanged.
+
+A project builds into folders next to the project file:
+
+	bin\debug\hello.exe        bin\release\hello.exe
+	obj\debug\                 obj\release\
+
+The project window lists the sources, include folders, documents and
+the output file. Enter opens the file under the bar. The Outline tab
+lists the SUBs, FUNCTIONs, PLANs, TYPEs and constants of the current
+file.
+
+@topic PLANKTON-BUILD
+@title Building
+@keys BUILD|MAKE|COMPILE
+# Building
+
+Alt+F9 Check kbc reads the program and reports errors; nothing is
+                  built.  Fast enough to use all the time.
+F9 Make builds the program. With OPTION MODULES ON only the
+                  files changed since the last build are compiled again.
+Shift+F9 Build all compiles every file again.
+
+Build, Clean deletes the objects and the program of the current
+configuration.
+
+# Configurations
+
+Debug builds have the line information GDB needs and keep every check
+of the runtime. Release builds are optimised (-O1 to -O3, chosen in
+Project options). Switch with Build, Debug or Build, Release; the
+title pane shows the one in use.
+
+# Compilers
+
+Programs are built for 64-bit Windows. TinyCC comes with Plankton and
+compiles in a moment. A project can be set to use GCC instead
+(Project, Options), which makes faster programs but has to be on the
+PATH.
+
+# Messages
+
+Errors and warnings go to the Messages tab. Enter or a double click on
+a message opens the file at that line, and Alt+F7 and Alt+F8 go
+through them from the editor. The full output of kbc and the C
+compiler is in the Build tab.
+
+With OPTION CHECKONSAVE ON in the project, every save is followed by a
+check in the background, and the lines with errors are underlined.
+
+@topic PLANKTON-RUN
+@title Running a program
+@keys RUN|ARGS|ARGUMENTS
+# Running a program
+
+Ctrl+F9 builds the program if anything has changed and runs it in a
+console window of its own. When the program ends the window shows its
+exit code and waits for a key, so the output can be read.
+
+If there are breakpoints, Ctrl+F9 runs the program under the debugger
+and stops at the first one. Without breakpoints it runs at full speed.
+
+Run, Arguments sets the command line for the program. For a project
+the arguments are saved in the project file (ARGS).
+
+When a program panics or leaves without a trap, Plankton puts the
+message in the Messages tab and opens the file at the line where it
+happened. The panic codes are listed in {Panic
+categories|RUNTIME-PANIC-CATEGORIES}.
+
+Ctrl+F2 stops a program that is still running. One program runs at a
+time; while one is running, Run only says so.
+
+@topic PLANKTON-DEBUG
+@title Debugging
+@keys DEBUG|DEBUGGER|GDB|BREAKPOINT|WATCH
+# Debugging
+
+Plankton debugs with GDB. The program has to be built in the Debug
+configuration; Plankton does this itself when you start debugging.
+
+F11 starts the program and stops at its first line. F4 runs to the
+line with the caret. Ctrl+F8 sets a breakpoint, shown in red. The line
+about to run is shown in green.
+
+	F7         trace into: go into the SUB or FUNCTION being called
+	F8         step over: run the whole line
+	Shift+F8   step out: run to the end of the current routine
+	Ctrl+F9    carry on to the next breakpoint
+	Ctrl+F2    stop
+
+The Debug tab shows the call stack on the left and the local variables
+and watches on the right. Choosing a line of the call stack shows that
+routine's variables and source line. Ctrl+F7 adds a watch; Ctrl+F4
+evaluates an expression once. Expressions are written with kalkülBASIC
+names (`iCount`, `names$`, `V0`).
+
+The GDB tab shows what GDB said, and its last line takes GDB commands
+directly, for anything the menus don't cover.
+
+Ctrl+Break pauses a program that is running. Watches are read again
+each time the program stops.
+
+@topic PLANKTON-DIALOGS
+@title Dialog boxes
+@keys DIALOG|DIALOGS
+# Dialog boxes
+
+Tab and Shift+Tab move between the parts of a dialog. Alt and the red
+letter of a label goes to the control it names; a plain letter does
+the same when the focus is not in a text field. Space ticks a check
+box or picks a radio button. Enter presses the default button, Esc
+cancels, F1 shows this page.
+
+# Open
+
+Type a name, or a pattern such as `*.kbi` to list other files. The list
+shows files first, then folders, then drives. Enter on a folder goes
+into it, and `..` goes up.
+
+# Find and Replace
+
+Case sensitive and Whole words only do what they say. Backward
+searches towards the top of the file. Change all replaces every match
+without asking.
+
+# New project
+
+The name becomes the name of the folder, the project file and the
+program, so it can only have letters, digits and underscores. The
+templates:
+
+	Console program    PRINT, INPUT and a TRAP around the main part
+	Zuse plans         a PLAN, W loops and a ZUSE block
+	Active objects     a CActive timer and the scheduler
+	Zelle text UI      a menu and soft keys made with Zelle
+	Empty              a project file and a blank source file
+
+# Project options
+
+Target is the name of the program. Macros are separated by spaces,
+include folders by semicolons. Arguments are passed to the program
+when it runs.
+
+# Environment options
+
+The colours, the size of the Courier font and the editor settings.
+Smooth Courier draws the font with ClearType, which is easier to read
+at large sizes.
+
+@topic PLANKTON-SETTINGS
+@title Settings
+@keys SETTINGS|INI|PORTABLE|COLOURS|COLORS
+# Settings
+
+Settings are kept in plankton.ini, in the Plankton folder of your
+application data (%APPDATA%\Plankton). If a file called plankton.ini
+is in the same folder as plankton.exe, Plankton uses that one instead,
+so a copy on a USB stick keeps its settings with it.
+
+The ini file also remembers the open files, the recent files,
+bookmarks and breakpoints, and the size and place of the window.
+
+There are three sets of colours, under Options:
+
+	Plankton    blue edit window, light panels
+	Classic     the sixteen colours of a text screen everywhere
+	Daylight    black on white
+
+@topic PLANKTON-FILES
+@title What is installed where
+@keys FILES|FOLDERS|INSTALL
+# What is installed where
+
+	plankton.exe      the IDE
+	bin\kbc.exe       the kalkülBASIC compiler
+	bin\kbrun.exe     runs a program in a console and waits at the end
+	tcc\              the Tiny C Compiler and its headers
+	gdb\              GDB
+	zelle\            the Zelle class library (.kbi files)
+	templates\        the templates for new projects
+	examples\         example programs
+	docs\             this help, the kalkülBASIC manual and licences.txt
+
+Options, Directories shows the exact paths in use.
+
+kbc can be used without Plankton from a command prompt:
+
+	bin\kbc -cc tcc\tcc.exe -run examples\basics\hello.kb
+@topic ZELLE
+@title Zelle class library
+@keys ZELLE
+# Zelle
+
+Zelle is a small library of kalkülBASIC source files that comes with
+Plankton, in the zelle folder. Plankton passes that folder to kbc with
+-i, so a program can include any part of it by name:
+
+	#INCLUDE "zelle.kbi"           ' everything
+	#INCLUDE "zstrlist.kbi"        ' or one part
+
+  {zstrlist.kbi|ZELLE-STRLIST}   CStrList, a growable list of strings
+  {zfile.kbi|ZELLE-FILE}      RTextFile, reading and writing lines
+  {ztime.kbi|ZELLE-TIME}      TStopwatch and FormatMs
+  {zperiodic.kbi|ZELLE-PERIODIC}  CPeriodic, a repeating timer
+  {zui.kbi|ZELLE-UI}        menus, notes, queries and soft keys
+
+The files are ordinary kalkülBASIC. Open them in Plankton to see how
+they work, or copy one into a project and change it.
+
+Panics raised by Zelle have the categories ZELLE-LIST, ZELLE-FILE and
+ZELLE-TIMER.
+
+@topic ZELLE-STRLIST
+@title CStrList
+@keys CSTRLIST|ZSTRLIST
+# CStrList (zstrlist.kbi)
+
+A list of strings that grows as needed. Entries are numbered from 0.
+
+	DIM names AS CStrList = NEWL CStrList()
+	names.SplitL("Konrad,Ada,Grace", ",")
+	names.Sort()
+	PRINT names.Join(" ")            ' Ada Grace Konrad
+	DELETE names
+
+  Count()                    number of entries
+  At(i)                      entry i
+  Put(i, text)               replace entry i
+  AppendL(text)              add at the end
+  InsertL(i, text)           insert before entry i (i = Count() appends)
+  Delete(i)                  remove entry i
+  Reset()                    remove everything
+  Find(text)                 index of the first equal entry, or
+                             KErrNotFound
+  Sort()                     sort in place (stable)
+  Join(sep)                  all entries as one string
+  SplitL(text, sep)          append the pieces of text between seps
+
+An index outside the list panics with ZELLE-LIST 1 (ZELLE-LIST 2 for
+InsertL). SplitL leaves with KErrArgument if sep is empty.
+
+The list is stored in segments of KStrSegSize (16) strings, because
+fields cannot be resized with REDIM. At, Put and AppendL walk the
+segments, so very long lists are slower to index than an array would
+be.
+
+@topic ZELLE-FILE
+@title RTextFile
+@keys RTEXTFILE|ZFILE|TFILEMODE
+# RTextFile (zfile.kbi)
+
+A text file read or written a line at a time. RTextFile picks a free
+file number itself.
+
+	SUB ShowL(aPath AS STRING)
+	    DIM f AS RTextFile
+	    f.OpenL(aPath, EFileRead)
+	    PUSHL f
+	    DIM line$
+	    WHILE f.ReadLineL(line$)
+	        PRINT f.Lines(); ": "; line$
+	    WEND
+	    POPANDDESTROY
+	END SUB
+
+  OpenL(path, mode)          EFileRead, EFileWrite or EFileAppend
+  ReadLineL(BYREF line)      FALSE at the end of the file
+  WriteLineL(line)
+  Lines()                    lines read or written so far
+  IsOpen()
+  Close()
+
+OpenL leaves as OPEN TO READ, OPEN TO WRITE and OPEN TO APPEND do:
+with KErrNotFound if the file isn't there, KErrAlreadyExists if
+EFileWrite would overwrite a file, and KErrInUse if all 64 file
+numbers are taken. Using a file that isn't open panics with ZELLE-FILE
+2; opening one twice with ZELLE-FILE 1.
+
+Push the file with PUSHL so that it is closed if anything leaves.
+
+@topic ZELLE-TIME
+@title TStopwatch and FormatMs
+@keys TSTOPWATCH|FORMATMS|ZTIME
+# TStopwatch and FormatMs (ztime.kbi)
+
+	DIM w AS TStopwatch
+	w.Start()
+	Work()
+	w.Halt()
+	PRINT "took "; FormatMs(w.ElapsedMs())
+
+  Start()          start (or restart) timing
+  Halt()           stop; ElapsedMs keeps its value
+  ElapsedMs()      milliseconds since Start, up to Halt if halted
+
+FormatMs(ms) writes a time the way people read it:
+
+	850       850 ms
+	12400     12.4 s
+	754000    12 min 34 s
+
+TStopwatch uses TIMER(), so it measures in whole milliseconds.
+
+@topic ZELLE-PERIODIC
+@title CPeriodic
+@keys CPERIODIC|MTICKOBSERVER|ZPERIODIC
+# CPeriodic (zperiodic.kbi)
+
+An active object that calls an observer at a fixed interval. The
+observer is any C type that implements MTickObserver:
+
+	TYPE CClock EXTENDS CBase IMPLEMENTS MTickObserver
+	    SUB Tick(aCount AS INTEGER)
+	        PRINT TIME$()
+	        aCount = 10 -> SCHEDULER STOP
+	    END SUB
+	END TYPE
+
+	DIM clock AS CClock = NEWL CClock()
+	DIM ticker AS CPeriodic = NEWL CPeriodic(clock)
+	ticker.Start(1000)
+	SCHEDULER START
+	DELETE ticker
+	DELETE clock
+
+  NEWL CPeriodic(observer)
+  Start(ms)        tick every ms milliseconds, counting from 1
+  Stop()
+  Count()          ticks so far
+
+The next tick is requested before Tick is called, so Tick may call
+Stop or Start. If Tick leaves, the scheduler's usual rules apply:
+there is no RunError, so the program panics. Delete the CPeriodic
+before the observer.
+
+@topic ZELLE-UI
+@title Menus, notes and soft keys
+@keys ZUI|CMENU|READKEY|NOTE|QUERY|DRAWSOFTKEYS|DRAWTITLE|TKEY
+# Menus, notes and soft keys (zui.kbi)
+
+A simple screen layout for console programs: a title on the top row,
+soft keys on the bottom row and the view in between. zui.kbi needs
+zstrlist.kbi. Use SYNC ON first; the routines draw with TEXT and show
+the result with SYNC.
+
+	SYNC ON
+	DIM menu AS CMenu = NEWL CMenu("Notes")
+	menu.AddL("New note")
+	menu.AddL("List notes")
+	menu.AddL("Quit")
+	DO
+	    SELECT CASE menu.RunL()
+	    CASE 0
+	        DIM t$ = Query("New note", "Text:")
+	        IF LEN(t$) THEN Note("Saved")
+	    CASE 1
+	        Note("No notes yet")
+	    CASE ELSE
+	        EXIT DO
+	    END SELECT
+	LOOP
+	DELETE menu
+	SYNC OFF
+
+CMenu
+  NEWL CMenu(title)
+  AddL(text)
+  Count()
+  RunL()           shows the menu; returns the index chosen, or -1
+                   for Back.  Up and Down move, Enter selects, Esc
+                   goes back.  Leaves with KErrNotFound if the menu
+                   is empty.
+
+Routines
+  ReadKey()                  waits for a key; arrows come back as
+                             EKeyUp, EKeyDown, EKeyLeft and EKeyRight,
+                             Enter as EKeyEnter, Esc as EKeyEscape
+  DrawTitle(text)
+  DrawSoftKeys(left, right)
+  Note(text)                 a message box; any key closes it
+  Query(title, prompt)       one line of input; "" if Esc is pressed
+
+The colours are the constants KZelleTitleFg, KZelleTitleBg,
+KZelleSelFg and KZelleSelBg at the top of zui.kbi.
+@topic CONTENTS
+@title Contents
+@keys CONTENTS|HELP
+# Plankton help
+
+  {Using Plankton|PLANKTON-HELP}
+  {Keys|PLANKTON-KEYS}
+
+kalkülBASIC
+
+  {The manual|MANUAL}
+  {Command reference|COMMANDS}
+  {Runtime: errors, panics, exit codes|RUNTIME}
+  {Zelle class library|ZELLE}
+
+Shift+F1 shows the index of every topic.

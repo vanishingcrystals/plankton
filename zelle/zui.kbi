@@ -1,0 +1,171 @@
+' zui.kbi - menus, notes and soft keys on the console
+'
+' Part of Zelle.  Needs zstrlist.kbi.
+'
+' The screen has a title on the top row, the soft keys on the bottom row
+' and the view in between.  Keys come through ReadKey, which turns the two
+' ways consoles send the arrow keys (0 or 224 then a scan code on Windows,
+' ESC [ A on a terminal) into one set of codes.
+'
+'     DIM menu AS CMenu = NEWL CMenu("Notes")
+'     menu.AddL("New note")
+'     menu.AddL("List notes")
+'     menu.AddL("Quit")
+'     SELECT CASE menu.RunL()
+'     CASE 0 : ...
+
+ENUM TKey
+    EKeyNone = 0
+    EKeyEnter = 13
+    EKeyEscape = 27
+    EKeyBackspace = 8
+    EKeyUp = 1001
+    EKeyDown
+    EKeyLeft
+    EKeyRight
+END ENUM
+
+' waits for a key and returns its code, or one of the TKey codes
+FUNCTION ReadKey() AS INTEGER
+    DIM k$
+    DO
+        k$ = INKEY()
+        IF LEN(k$) = 0 THEN WAIT 15
+    LOOP UNTIL LEN(k$) > 0
+    DIM c AS INTEGER = ASC(k$)
+    IF c = 0 OR c = 224 THEN
+        ' Windows console: the scan code follows
+        DO : k$ = INKEY() : LOOP UNTIL LEN(k$) > 0
+        SELECT CASE ASC(k$)
+        CASE 72 : RETURN EKeyUp
+        CASE 80 : RETURN EKeyDown
+        CASE 75 : RETURN EKeyLeft
+        CASE 77 : RETURN EKeyRight
+        END SELECT
+        RETURN EKeyNone
+    END IF
+    IF c = 27 THEN
+        ' a terminal sends ESC [ A for Up; a lone ESC is the Escape key
+        WAIT 20
+        k$ = INKEY()
+        IF k$ <> "[" THEN RETURN EKeyEscape
+        k$ = INKEY()
+        SELECT CASE k$
+        CASE "A" : RETURN EKeyUp
+        CASE "B" : RETURN EKeyDown
+        CASE "C" : RETURN EKeyRight
+        CASE "D" : RETURN EKeyLeft
+        END SELECT
+        RETURN EKeyNone
+    END IF
+    IF c = 10 THEN RETURN EKeyEnter
+    IF c = 127 THEN RETURN EKeyBackspace
+    RETURN c
+END FUNCTION
+
+CONST KZelleTitleFg = &HFFFFFF
+CONST KZelleTitleBg = &H1B5E8A
+CONST KZelleSelFg = &HFFFFFF
+CONST KZelleSelBg = &H0E6A96
+
+SUB DrawTitle(aTitle AS STRING)
+    INK KZelleTitleFg, KZelleTitleBg
+    TEXT 0, 0, LEFT(" " & aTitle & SPACE(SCREEN WIDTH()), SCREEN WIDTH())
+    INK -1, -1
+END SUB
+
+' the two soft keys on the bottom row; either may be ""
+SUB DrawSoftKeys(aLeft AS STRING, aRight AS STRING)
+    DIM w AS INTEGER = SCREEN WIDTH()
+    DIM row$ = SPACE(w)
+    INK KZelleTitleFg, KZelleTitleBg
+    TEXT 0, SCREEN HEIGHT() - 1, row$
+    TEXT 1, SCREEN HEIGHT() - 1, aLeft
+    TEXT w - LEN(aRight) - 1, SCREEN HEIGHT() - 1, aRight
+    INK -1, -1
+END SUB
+
+' a message in a box in the middle of the screen; any key closes it
+SUB Note(aText AS STRING)
+    DIM w AS INTEGER = LEN(aText) + 6
+    DIM x AS INTEGER = (SCREEN WIDTH() - w) \ 2
+    DIM y AS INTEGER = SCREEN HEIGHT() \ 2 - 2
+    INK KZelleSelFg, KZelleSelBg
+    TEXT x, y, SPACE(w)
+    TEXT x, y + 1, "   " & aText & "   "
+    TEXT x, y + 2, SPACE(w)
+    INK -1, -1
+    SYNC
+    ReadKey()
+END SUB
+
+' one line of input under a prompt; "" when Escape is pressed
+FUNCTION Query(aTitle AS STRING, aPrompt AS STRING) AS STRING
+    DIM text$
+    DO
+        CLS
+        DrawTitle(aTitle)
+        TEXT 1, 2, aPrompt
+        TEXT 1, 3, text$ & "_ "
+        DrawSoftKeys("OK", "Cancel")
+        SYNC
+        DIM k AS INTEGER = ReadKey()
+        SELECT CASE k
+        CASE EKeyEnter : RETURN text$
+        CASE EKeyEscape : RETURN ""
+        CASE EKeyBackspace
+            IF LEN(text$) > 0 THEN text$ = LEFT(text$, LEN(text$) - 1)
+        CASE 32 TO 126
+            text$ = text$ & CHR(k)
+        END SELECT
+    LOOP
+END FUNCTION
+
+TYPE CMenu EXTENDS CBase
+    iTitle AS STRING
+    iItems AS CStrList
+    iSel AS INTEGER
+
+    SUB ConstructL(aTitle AS STRING)
+        iTitle = aTitle
+        iItems = NEWL CStrList()
+    END SUB
+
+    SUB AddL(aText AS STRING)
+        iItems.AppendL(aText)
+    END SUB
+
+    FUNCTION Count() AS INTEGER
+        RETURN iItems.Count()
+    END FUNCTION
+
+    SUB Draw()
+        CLS
+        DrawTitle(iTitle)
+        FOR k = 0 TO iItems.Count() - 1
+            IF k = iSel THEN INK KZelleSelFg, KZelleSelBg
+            TEXT 1, 2 + k, LEFT(" " & iItems.At(k) & SPACE(40), 40)
+            INK -1, -1
+        NEXT
+        DrawSoftKeys("Select", "Back")
+        SYNC
+    END SUB
+
+    ' the index chosen, or -1 for Back (Escape)
+    FUNCTION RunL() AS INTEGER
+        iItems.Count() = 0 -> LEAVE KErrNotFound
+        DO
+            Draw()
+            SELECT CASE ReadKey()
+            CASE EKeyUp : iSel = (iSel + iItems.Count() - 1) MOD iItems.Count()
+            CASE EKeyDown : iSel = (iSel + 1) MOD iItems.Count()
+            CASE EKeyEnter : RETURN iSel
+            CASE EKeyEscape : RETURN -1
+            END SELECT
+        LOOP
+    END FUNCTION
+
+    DESTRUCTOR
+        DELETE iItems
+    END DESTRUCTOR
+END TYPE

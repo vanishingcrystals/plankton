@@ -1,0 +1,50 @@
+' %NAME%.kb
+' started %DATE%
+' two active objects: a clock, and a key reader that stops it all on q
+
+TYPE CClock EXTENDS CActive
+    iTicks AS INTEGER
+    SUB Start()
+        After(1000)
+        SetActive()
+    END SUB
+    SUB RunL()
+        iTicks += 1
+        PRINT TIME$()
+        Start()
+    END SUB
+    SUB DoCancel()
+    END SUB
+    DESTRUCTOR
+        Cancel()
+    END DESTRUCTOR
+END TYPE
+
+TYPE CKeys EXTENDS CActive(KPriorityUserInput)
+    SUB Listen()
+        RequestKey()
+        SetActive()
+    END SUB
+    SUB RunL()
+        IF iStatus = ASC("q") THEN
+            SCHEDULER STOP
+        ELSE
+            Listen()
+        END IF
+    END SUB
+    SUB DoCancel()
+    END SUB
+    DESTRUCTOR
+        Cancel()
+    END DESTRUCTOR
+END TYPE
+
+PRINT "press q to quit"
+DIM clock AS CClock = NEWL CClock()
+DIM keys AS CKeys = NEWL CKeys()
+clock.Start()
+keys.Listen()
+SCHEDULER START
+PRINT clock.iTicks; " second(s)"
+DELETE keys
+DELETE clock

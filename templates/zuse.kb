@@ -1,0 +1,25 @@
+' %NAME%.kb
+' started %DATE%
+
+' sum of the first n squares, with a counted W1 loop
+PLAN SumSquares(V0 n AS INTEGER) => R0 AS INTEGER
+    0 => R0
+    W1(n) => k
+        R0 + (k + 1) * (k + 1) => R0
+    END W
+END PLAN
+
+' the larger of two 8-bit values, in the two-row layout
+PLAN Max8(V0[:8.0], V1[:8.0]) => R0[:8.0]
+    ZUSE
+       | V => R
+     V | 0    0
+     S | 1.8  1.8
+       | R < V -> V => R
+     V | 0   1    1    0
+     S | 1.8 1.8  1.8  1.8
+    END ZUSE
+END PLAN
+
+PRINT "1 + 4 + ... + 100 = "; SumSquares(10)
+PRINT "Max8(17, 200) = "; Max8(17, 200)

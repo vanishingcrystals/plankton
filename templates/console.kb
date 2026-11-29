@@ -1,0 +1,14 @@
+' %NAME%.kb
+' started %DATE%
+
+SUB MainL()
+    DIM name$
+    INPUT "What is your name"; name$
+    LEN(name$) = 0 -> LEAVE KErrArgument
+    PRINT "Hello, "; name$
+END SUB
+
+TRAPD err
+    MainL()
+END TRAP
+IF err THEN PRINT "stopped: "; ERRTEXT(err)

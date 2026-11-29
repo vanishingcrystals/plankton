@@ -1,0 +1,45 @@
+// plankton.rc
+#pragma code_page(65001)
+1 ICON "plankton.ico"
+1 24 "plankton.manifest"
+
+TOOLS16   BITMAP "tools16.bmp"
+TOOLS24   BITMAP "tools24.bmp"
+TOOLS32   BITMAP "tools32.bmp"
+TOOLSD16  BITMAP "toolsd16.bmp"
+TOOLSD24  BITMAP "toolsd24.bmp"
+TOOLSD32  BITMAP "toolsd32.bmp"
+MASCOT16  BITMAP "mascot16.bmp"
+MASCOT24  BITMAP "mascot24.bmp"
+MASCOT32  BITMAP "mascot32.bmp"
+MASCOT48  BITMAP "mascot48.bmp"
+LOGO      BITMAP "logo.bmp"
+LOGO2X    BITMAP "logo2x.bmp"
+SPLASH    BITMAP "splash.bmp"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "vanishingcrystals"
+      VALUE "FileDescription", "Plankton, an IDE for kalkulBASIC"
+      VALUE "LegalCopyright", "Copyright © 2026 vanishingcrystals"
+      VALUE "Comments", "by vsv ♡"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "InternalName", "plankton"
+      VALUE "OriginalFilename", "plankton.exe"
+      VALUE "ProductName", "Plankton"
+      VALUE "ProductVersion", "1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

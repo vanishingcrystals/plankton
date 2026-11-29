@@ -1,0 +1,69 @@
+' zfile.kbi - RTextFile, line by line access to a text file
+'
+' Part of Zelle.  Files are numbered by the runtime; RTextFile finds a free
+' number itself, so the caller never has to keep track of them.
+'
+'     DIM f AS RTextFile
+'     f.OpenL("notes.txt", EFileRead)
+'     PUSHL f
+'     DIM line$
+'     WHILE f.ReadLineL(line$)
+'         PRINT line$
+'     WEND
+'     POPANDDESTROY             ' closes the file
+
+ENUM TFileMode
+    EFileRead
+    EFileWrite                  ' the file must not exist yet
+    EFileAppend
+END ENUM
+
+TYPE RTextFile
+    iNumber AS INTEGER
+    iLines AS INTEGER
+
+    SUB OpenL(aPath AS STRING, aMode AS TFileMode)
+        iNumber <> 0 -> PANIC "ZELLE-FILE", 1          ' already open
+        DIM n AS INTEGER = 1
+        WHILE FILE OPEN(n)
+            n += 1
+            n > 64 -> LEAVE KErrInUse
+        WEND
+        SELECT CASE aMode
+        CASE EFileRead : OPEN TO READ n, aPath
+        CASE EFileWrite : OPEN TO WRITE n, aPath
+        CASE EFileAppend : OPEN TO APPEND n, aPath
+        END SELECT
+        iNumber = n
+        iLines = 0
+    END SUB
+
+    ' FALSE at the end of the file
+    FUNCTION ReadLineL(BYREF aLine AS STRING) AS BOOLEAN
+        iNumber = 0 -> PANIC "ZELLE-FILE", 2
+        IF FILE END(iNumber) THEN RETURN FALSE
+        READ STRING iNumber, aLine
+        iLines += 1
+        RETURN TRUE
+    END FUNCTION
+
+    SUB WriteLineL(aLine AS STRING)
+        iNumber = 0 -> PANIC "ZELLE-FILE", 2
+        WRITE STRING iNumber, aLine
+        iLines += 1
+    END SUB
+
+    ' lines read or written so far
+    FUNCTION Lines() AS INTEGER
+        RETURN iLines
+    END FUNCTION
+
+    FUNCTION IsOpen() AS BOOLEAN
+        RETURN iNumber <> 0
+    END FUNCTION
+
+    SUB Close()
+        IF iNumber <> 0 THEN CLOSE FILE iNumber
+        iNumber = 0
+    END SUB
+END TYPE

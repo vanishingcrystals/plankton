@@ -1,0 +1,40 @@
+' ztime.kbi - TStopwatch, and milliseconds written for people
+'
+' Part of Zelle.
+'
+'     DIM w AS TStopwatch
+'     w.Start()
+'     ...
+'     PRINT "took "; FormatMs(w.ElapsedMs())
+
+TYPE TStopwatch
+    started AS INTEGER
+    stopped AS INTEGER
+    running AS BOOLEAN
+
+    SUB Start()
+        started = TIMER()
+        running = TRUE
+    END SUB
+
+    SUB Halt()
+        IF running THEN stopped = TIMER()
+        running = FALSE
+    END SUB
+
+    FUNCTION ElapsedMs() AS INTEGER
+        IF running THEN RETURN TIMER() - started
+        RETURN stopped - started
+    END FUNCTION
+END TYPE
+
+' 850 -> "850 ms", 12400 -> "12.4 s", 754000 -> "12 min 34 s"
+FUNCTION FormatMs(aMs AS INTEGER) AS STRING
+    IF aMs < 1000 THEN RETURN STR(aMs) & " ms"
+    IF aMs < 60000 THEN
+        DIM tenths AS INTEGER = (aMs + 50) \ 100
+        RETURN STR(tenths \ 10) & "." & STR(tenths MOD 10) & " s"
+    END IF
+    DIM secs AS INTEGER = (aMs + 500) \ 1000
+    RETURN STR(secs \ 60) & " min " & STR(secs MOD 60) & " s"
+END FUNCTION

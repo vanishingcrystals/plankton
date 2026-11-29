@@ -1,0 +1,11 @@
+' zelle.kbi - the whole of Zelle
+'
+'     #INCLUDE "zelle.kbi"
+'
+' Each part can also be included on its own; zui.kbi needs zstrlist.kbi.
+
+#INCLUDE ONCE "zstrlist.kbi"
+#INCLUDE ONCE "zfile.kbi"
+#INCLUDE ONCE "ztime.kbi"
+#INCLUDE ONCE "zperiodic.kbi"
+#INCLUDE ONCE "zui.kbi"

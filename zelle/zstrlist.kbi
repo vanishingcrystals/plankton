@@ -1,0 +1,143 @@
+' zstrlist.kbi - CStrList, a growable list of strings
+'
+' Part of Zelle.
+'
+' Fields can't be REDIMmed, so the list is a chain of segments holding
+' KStrSegSize strings each.  Growing adds a segment and never moves what is
+' already stored.
+'
+'     DIM names AS CStrList = NEWL CStrList()
+'     names.AppendL("Ada")
+'     names.AppendL("Konrad")
+'     PRINT names.Count(); " "; names.At(1)
+'     DELETE names
+
+CONST KStrSegSize = 16
+
+TYPE CStrSeg EXTENDS CBase
+    iText(KStrSegSize - 1) AS STRING
+    iNext AS CStrSeg
+    DESTRUCTOR
+        DELETE iNext
+    END DESTRUCTOR
+END TYPE
+
+TYPE CStrList EXTENDS CBase
+    iFirst AS CStrSeg
+    iCount AS INTEGER
+
+    FUNCTION Count() AS INTEGER
+        RETURN iCount
+    END FUNCTION
+
+    ' the segment that holds entry aIndex
+    FUNCTION SegOf(aIndex AS INTEGER) AS CStrSeg
+        DIM s AS CStrSeg = iFirst
+        DIM k AS INTEGER = aIndex \ KStrSegSize
+        WHILE k > 0
+            s = s.iNext
+            k -= 1
+        WEND
+        RETURN s
+    END FUNCTION
+
+    FUNCTION At(aIndex AS INTEGER) AS STRING
+        aIndex < 0 OR aIndex >= iCount -> PANIC "ZELLE-LIST", 1
+        RETURN SegOf(aIndex).iText(aIndex MOD KStrSegSize)
+    END FUNCTION
+
+    SUB Put(aIndex AS INTEGER, aText AS STRING)
+        aIndex < 0 OR aIndex >= iCount -> PANIC "ZELLE-LIST", 1
+        DIM s AS CStrSeg = SegOf(aIndex)
+        s.iText(aIndex MOD KStrSegSize) = aText
+    END SUB
+
+    SUB AppendL(aText AS STRING)
+        IF iCount MOD KStrSegSize = 0 THEN
+            DIM fresh AS CStrSeg = NEWL CStrSeg()
+            IF iCount = 0 THEN
+                iFirst = fresh
+            ELSE
+                DIM last AS CStrSeg = SegOf(iCount - 1)
+                last.iNext = fresh
+            END IF
+        END IF
+        iCount += 1
+        Put(iCount - 1, aText)
+    END SUB
+
+    SUB InsertL(aIndex AS INTEGER, aText AS STRING)
+        aIndex < 0 OR aIndex > iCount -> PANIC "ZELLE-LIST", 2
+        AppendL("")
+        DIM k AS INTEGER = iCount - 1
+        WHILE k > aIndex
+            Put(k, At(k - 1))
+            k -= 1
+        WEND
+        Put(aIndex, aText)
+    END SUB
+
+    SUB Delete(aIndex AS INTEGER)
+        aIndex < 0 OR aIndex >= iCount -> PANIC "ZELLE-LIST", 1
+        FOR k = aIndex TO iCount - 2
+            Put(k, At(k + 1))
+        NEXT
+        Put(iCount - 1, "")
+        iCount -= 1
+    END SUB
+
+    SUB Reset()
+        DELETE iFirst
+        iFirst = NOTHING
+        iCount = 0
+    END SUB
+
+    ' the index of the first entry equal to aText, or KErrNotFound
+    FUNCTION Find(aText AS STRING) AS INTEGER
+        FOR k = 0 TO iCount - 1
+            IF At(k) = aText THEN RETURN k
+        NEXT
+        RETURN KErrNotFound
+    END FUNCTION
+
+    ' insertion sort, stable; fine for a few hundred entries
+    SUB Sort()
+        FOR k = 1 TO iCount - 1
+            DIM v AS STRING = At(k)
+            DIM j AS INTEGER = k
+            WHILE j > 0 ANDALSO At(j - 1) > v
+                Put(j, At(j - 1))
+                j -= 1
+            WEND
+            Put(j, v)
+        NEXT
+    END SUB
+
+    FUNCTION Join(aSep AS STRING) AS STRING
+        DIM r AS STRING
+        FOR k = 0 TO iCount - 1
+            IF k > 0 THEN r = r & aSep
+            r = r & At(k)
+        NEXT
+        RETURN r
+    END FUNCTION
+
+    ' append the pieces of aText between the separators
+    SUB SplitL(aText AS STRING, aSep AS STRING)
+        LEN(aSep) = 0 -> LEAVE KErrArgument
+        DIM p AS INTEGER = 1
+        DO
+            DIM q AS INTEGER = INSTR(p, aText, aSep)
+            IF q = 0 THEN
+                AppendL(MID$(aText, p))
+                EXIT DO
+            END IF
+            AppendL(MID$(aText, p, q - p))
+            p = q + LEN(aSep)
+        LOOP
+    END SUB
+
+    DESTRUCTOR
+        DELETE iFirst
+    END DESTRUCTOR
+END TYPE

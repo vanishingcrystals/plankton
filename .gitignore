@@ -1,0 +1,5 @@
+out/
+bin/
+plankton.exe
+res/plankton.o
+tests/core_test

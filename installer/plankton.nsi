@@ -9,7 +9,7 @@ Unicode true
   !define SRC "..\out\Plankton"
 !endif
 !ifndef VERSION
-  !define VERSION "1.0.1"
+  !define VERSION "1.0.2"
 !endif
 
 Name "Plankton ${VERSION}"

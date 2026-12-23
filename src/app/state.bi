@@ -11,7 +11,7 @@
 #include once "../ui/menu.bi"
 
 const PLANKTON_VERSION = "1.0"
-const PLANKTON_BUILD = "1.0.2"
+const PLANKTON_BUILD = "1.0.3"
 const PLANKTON_DATE = __DATE_ISO__    '' the day this copy was compiled
 
 '' ---------------------------------------------------------------- commands

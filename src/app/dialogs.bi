@@ -412,7 +412,7 @@ sub about_dialog()
 		& "Version " & PLANKTON_BUILD & ", built " & PLANKTON_DATE & chr(10) _
 		& "Copyright " & u8_chr(&hA9) & " 2026 vanishingcrystals" & chr(10) & chr(10) _
 		& "Comes with:" & chr(10) _
-		& "  kbc 0.1.3" & chr(10) _
+		& "  kbc 0.1.4" & chr(10) _
 		& "  Tiny C Compiler 0.9.28rc" & chr(10) _
 		& "  GNU gdb 16.3" & chr(10) _
 		& "  Zelle 1.0" & chr(10) & chr(10) _

@@ -4,11 +4,11 @@
 #   make help            docs/plankton.hlp (needs the kbc docs, see KBC)
 #   make test            the unit tests of the core (runs on Linux)
 #   make package         the folder out/Plankton, ready to zip
-#   make installer       out/plankton-1.0.2-setup.exe (needs makensis)
+#   make installer       out/plankton-1.0.3-setup.exe (needs makensis)
 #
 # On Windows use build.bat instead.
 
-VERSION  = 1.0.2
+VERSION  = 1.0.3
 FBC      = fbc
 WINDRES  = x86_64-w64-mingw32-windres
 STRIP    = x86_64-w64-mingw32-strip
